@@ -239,16 +239,27 @@
   }
 
   /* ---------- print sheet ------------------------------------------ */
+  function rateText(l, entry) {
+    if (l.key === 'broker') return '—';
+    if (l.key === 'mpf' && entry === 'informal') return 'flat fee';
+    if (l.rate === 0) return '0%';
+    if (l.rate < 1) return l.rate.toFixed(3) + '%';
+    return (l.rate % 1 ? l.rate.toFixed(2) : l.rate.toFixed(0)) + '%';
+  }
+
   function buildPrint(r, i) {
     var rows = r.lines.filter(function (l) { return l.amount > 0.0001 || l.key === 'mpf'; }).map(function (l) {
       return '<tr><td>' + l.label + '<br><span style="font-size:8pt;color:#555">' + (l.hts || '') + '</span></td>' +
-        '<td class="n">' + (l.key === 'broker' ? '—' : pct(l.rate, l.rate % 1 ? 2 : 0)) + '</td>' +
+        '<td class="n">' + rateText(l, r.entry) + '</td>' +
         '<td class="n">' + money(l.amount) + '</td></tr>';
     }).join('');
-    var today = new Date().toISOString().slice(0, 10);
+    var d = new Date();
+    var today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    var preset = state.preset ? TD.presetById(state.preset) : null;
     $('print-sheet').innerHTML =
       '<h1>Landed cost worksheet</h1>' +
-      '<p class="ps-meta">' + today + ' · ' + r.origin.name + ' → US · ' + r.mode.label.toLowerCase() +
+      '<p class="ps-meta">' + today + ' · ' + (preset ? preset.name + ' (' + preset.hts + ') · ' : '') +
+      r.origin.name + ' → US · ' + r.mode.label.toLowerCase() +
       ' · ' + r.entry + ' entry · Tariff Desk estimate (rates checked ' + TD.DATA_DATE + ')</p>' +
       '<table><tbody>' +
       '<tr><td>Goods (customs value)</td><td class="n">' + r.qty + ' units × ' + money(r.unitCost) + '</td><td class="n">' + money(r.value) + '</td></tr>' +

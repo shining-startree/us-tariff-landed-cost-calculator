@@ -86,7 +86,7 @@ DUTY_STACK = f"""<section class="page-head">
     <p class="lede">A Chinese Bluetooth speaker with a 0% MFN rate can land at 20%. A cotton T-shirt at 16.5%
     can land at 36.5%. The difference between the two numbers is not the product — it is the order in which
     four separate laws apply.</p>
-    <p style="font-family:var(--font-mono);font-size:.72rem;color:var(--color-text-muted);letter-spacing:.06em">
+    <p style="font-family:var(--font-mono);font-size:.72rem;color:var(--color-text-muted);letter-spacing:.06em;margin-top:14px">
       UPDATED {DATA_DATE} · 6 MIN READ · SOURCES AT THE END</p>
   </div>
 </section>
@@ -221,7 +221,7 @@ DE_MINIMIS = f"""<section class="page-head">
     <h1>De minimis is gone</h1>
     <p class="lede">Since 24 June 2026 there is no $800 duty-free parcel into the United States — by air, by
     courier, by post, by any mode. This is what replaced it, and what it costs per shipment.</p>
-    <p style="font-family:var(--font-mono);font-size:.72rem;color:var(--color-text-muted);letter-spacing:.06em">
+    <p style="font-family:var(--font-mono);font-size:.72rem;color:var(--color-text-muted);letter-spacing:.06em;margin-top:14px">
       UPDATED {DATA_DATE} · 5 MIN READ</p>
   </div>
 </section>
@@ -297,7 +297,7 @@ MPF_HMF = f"""<section class="page-head">
     <h1>MPF &amp; HMF explained</h1>
     <p class="lede">Two fees that are not duties, that every importer pays, and that almost every supplier quote
     leaves out. One has a floor and a ceiling; the other only exists if your cargo came by sea.</p>
-    <p style="font-family:var(--font-mono);font-size:.72rem;color:var(--color-text-muted);letter-spacing:.06em">
+    <p style="font-family:var(--font-mono);font-size:.72rem;color:var(--color-text-muted);letter-spacing:.06em;margin-top:14px">
       UPDATED {DATA_DATE} · 4 MIN READ</p>
   </div>
 </section>
@@ -367,7 +367,7 @@ SECTION_301 = f"""<section class="page-head">
     <h1>Which Section 301 list is my product on?</h1>
     <p class="lede">Lists 1, 2, 3 and 4A are decided by the 8-digit subheading, not by the product description.
     Here is how to find yours in two minutes, and what sits on top of it in 2026.</p>
-    <p style="font-family:var(--font-mono);font-size:.72rem;color:var(--color-text-muted);letter-spacing:.06em">
+    <p style="font-family:var(--font-mono);font-size:.72rem;color:var(--color-text-muted);letter-spacing:.06em;margin-top:14px">
       UPDATED {DATA_DATE} · 6 MIN READ</p>
   </div>
 </section>
