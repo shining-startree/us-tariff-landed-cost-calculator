@@ -8,7 +8,7 @@ import html
 BASE = "https://shining-startree.github.io/us-tariff-landed-cost-calculator"
 NAME = "Tariff Desk"
 DATA_DATE = "2026-12-10"
-CSS_VERSION = "4"
+CSS_VERSION = "5"
 JS_VERSION = "5"
 
 NAV = [

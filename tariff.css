@@ -259,6 +259,8 @@
 .banner p { color: rgba(252,249,242,0.72); font-size: 0.88rem; margin: 0; max-width: 60ch; }
 .banner .btn { position: relative; z-index: 1; }
 .banner .btn-primary { box-shadow: 0 10px 24px -12px rgba(0,0,0,0.9); }
+.banner .btn-ghost { color: rgba(252, 249, 242, 0.85); border-color: rgba(252, 249, 242, 0.30); }
+.banner .btn-ghost:hover { color: #fff; background: rgba(252, 249, 242, 0.10); border-color: rgba(252, 249, 242, 0.55); }
 .banner-links { display: flex; gap: 8px; flex-wrap: wrap; position: relative; z-index: 1; }
 
 /* ---------- prose pages (guides, about, legal) -------------------- */
