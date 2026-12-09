@@ -327,8 +327,9 @@
 
   function init() {
     fillSelects();
-    decodeState();
-    render();
+    var fromLink = decodeState();
+    if (!fromLink) applyPreset('tee');
+    else render();
 
     var form = $('calc-form');
     form.addEventListener('input', function (e) {
