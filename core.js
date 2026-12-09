@@ -354,7 +354,7 @@
     var oceanPerUnit = oceanPerCbm / unitsPerCbm;
     var airPerUnit = airPerKg * kgPerUnit;
     var carryPerUnit = unitCost * (carryPctYear / 100) * (transitDiff / 365);
-    var oceanAllIn = oceanPerUnit + carryPerUnit * unitsPerCbm / unitsPerCbm; // per unit
+    var oceanAllIn = oceanPerUnit + carryPerUnit; // per unit
     var saving = oceanAllIn - airPerUnit; // >0 means air is cheaper
 
     /* Value per kg where air freight costs the same as ocean + carrying cost

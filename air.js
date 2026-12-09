@@ -39,7 +39,9 @@
       bar('Ocean, all in', r.oceanAllIn, max, '#8B7D6B') +
       bar('Air, all in', r.airAllIn, max, '#B23327');
 
-    if (r.crossoverPerUnit != null) {
+    if (r.crossoverPerUnit != null && r.crossoverPerUnit <= 0) {
+      $('air-cross-text').innerHTML = 'Air is cheaper per unit before any carrying cost at these rates, so there is no crossover to find. Raise the air rate or the weight per unit to get one.';
+    } else if (r.crossoverPerUnit != null) {
       $('air-cross-text').innerHTML =
         'With ' + opt.carryPctYear + '% a year and ' + opt.transitDays + ' days saved, the two modes cost the same when ' +
         'a unit is worth <b>' + money(r.crossoverPerUnit) + '</b> (' +

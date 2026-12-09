@@ -470,7 +470,7 @@ AIR_BODY = """<section class="page-head">
             </div>
             <div class="field">
               <label for="a-cbm">Units per cubic metre</label>
-              <div class="input-wrap"><input id="a-cbm" type="number" min="0.01" step="0.01" value="6" inputmode="decimal"><span class="unit">/m³</span></div>
+              <div class="input-wrap"><input id="a-cbm" type="number" min="0.01" step="0.01" value="24" inputmode="decimal"><span class="unit">/m³</span></div>
               <span class="field-hint">Cartons per CBM × units per carton.</span>
             </div>
             <div class="field">
@@ -489,7 +489,7 @@ AIR_BODY = """<section class="page-head">
             </div>
             <div class="field">
               <label for="a-air">Air, per kg</label>
-              <div class="input-wrap has-prefix"><span class="prefix">$</span><input id="a-air" type="number" min="0" step="0.01" value="5.5" inputmode="decimal"></div>
+              <div class="input-wrap has-prefix"><span class="prefix">$</span><input id="a-air" type="number" min="0" step="0.01" value="5.4" inputmode="decimal"></div>
               <span class="field-hint">Chargeable kg, including fuel and security.</span>
             </div>
             <div class="field">
