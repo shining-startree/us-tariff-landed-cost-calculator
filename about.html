@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About &amp; sources — Tariff Desk</title>
+<meta name="description" content="Where every rate in the Tariff Desk calculator comes from: HTSUS 2026 Rev 23, USTR Section 301 notices, CBP user-fee notices and the de minimis rule.">
+<link rel="canonical" href="https://shining-startree.github.io/us-tariff-landed-cost-calculator/about.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#F6F1E6">
+<meta name="author" content="Tariff Desk">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tariff Desk">
+<meta property="og:title" content="About &amp; sources — Tariff Desk">
+<meta property="og:description" content="Where every rate in the Tariff Desk calculator comes from: HTSUS 2026 Rev 23, USTR Section 301 notices, CBP user-fee notices and the de minimis rule.">
+<meta property="og:url" content="https://shining-startree.github.io/us-tariff-landed-cost-calculator/about.html">
+<meta property="og:image" content="https://shining-startree.github.io/us-tariff-landed-cost-calculator/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tariff Desk — US import tariff and landed cost calculator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About &amp; sources — Tariff Desk">
+<meta name="twitter:description" content="Where every rate in the Tariff Desk calculator comes from: HTSUS 2026 Rev 23, USTR Section 301 notices, CBP user-fee notices and the de minimis rule.">
+<meta name="twitter:image" content="https://shining-startree.github.io/us-tariff-landed-cost-calculator/og-image.png">
+
+<link rel="icon" href="/us-tariff-landed-cost-calculator/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/us-tariff-landed-cost-calculator/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/us-tariff-landed-cost-calculator/apple-touch-icon.png" sizes="180x180">
+<link rel="stylesheet" href="/us-tariff-landed-cost-calculator/styles.css?v=1">
+<link rel="stylesheet" href="/us-tariff-landed-cost-calculator/tariff.css?v=1">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="/us-tariff-landed-cost-calculator/">
+      <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+        <rect x="1" y="1" width="42" height="42" rx="9" fill="#221C16"/>
+        <path d="M11 15h22v13H11z" fill="none" stroke="#F6F1E6" stroke-width="1.6"/>
+        <path d="M11 21h13M11 25h9" stroke="#B23327" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M15 28v5h14v-5" fill="none" stroke="#F6F1E6" stroke-width="1.6"/>
+        <path d="M32 9v5M29.5 11.5h5" stroke="#B23327" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-text">
+        <strong>Tariff Desk</strong>
+        <small>US duty &amp; landed cost</small>
+      </span>
+    </a>
+    <div class="header-actions">
+      <nav class="header-nav" aria-label="Main">
+        <a href="/us-tariff-landed-cost-calculator/">Calculator</a>
+        <a href="/us-tariff-landed-cost-calculator/air-vs-ocean/">Air vs ocean</a>
+        <a href="/us-tariff-landed-cost-calculator/mpf-hmf/">MPF &amp; HMF</a>
+        <a href="/us-tariff-landed-cost-calculator/guides/">Guides</a>
+        <a href="/us-tariff-landed-cost-calculator/about.html" class="is-current" aria-current="page">About</a>
+      </nav>
+      <span class="pill">Free · no signup</span>
+    </div>
+  </div>
+  <nav class="mobile-nav" aria-label="Main (compact)">
+    <div class="wrap">
+      <a href="/us-tariff-landed-cost-calculator/">Calculator</a>
+      <a href="/us-tariff-landed-cost-calculator/air-vs-ocean/">Air vs ocean</a>
+      <a href="/us-tariff-landed-cost-calculator/mpf-hmf/">MPF &amp; HMF</a>
+      <a href="/us-tariff-landed-cost-calculator/guides/">Guides</a>
+      <a href="/us-tariff-landed-cost-calculator/about.html">About</a>
+    </div>
+  </nav>
+</header>
+<main id="main">
+<section class="page-head">
+  <div class="wrap prose" style="max-width:74ch">
+    <p class="crumbs"><a href="/us-tariff-landed-cost-calculator/">Calculator</a><span>/</span>About</p>
+    <h1>About Tariff Desk</h1>
+    <p class="lede">A free landed-cost calculator for people who buy by the unit — and a record of where every
+    rate in it comes from.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:14px">
+  <div class="wrap prose" style="max-width:74ch">
+    <h2>What this is</h2>
+    <p>Tariff Desk turns three inputs a seller actually has — what the factory charges, where the goods were
+    made, and what the product is — into the one number a seller actually needs: the landed cost of a single
+    unit, and the retail price that keeps a given margin.</p>
+    <p>It exists because the calculators that rank for "US import duty calculator" are built for brokers and
+    forwarders. They start with a 10-digit HTS code, report the duty on a whole entry, and stop. That is the
+    wrong end of the question for someone deciding whether to place a 500-unit order, and most of them either
+    charge per lookup or ask for an email before they show a margin.</p>
+
+    <h2>Where the numbers come from</h2>
+    <p>Every rate is read from a primary source and dated. When one changes, the change is made in
+    <code>core.js</code>, the tests are updated, and the date below moves.</p>
+    <ul class="source-list">
+      <li><strong>MFN rates</strong> — HTSUS 2026 Revision 23, General (Column 1) rate, read from the USITC HTS search on 2026-12-10. Each product preset names its statistical line so it can be checked in one click.</li>
+      <li><strong>Section 301 China lists</strong> — USITC "China Tariffs" reference file, last updated 2026-07-28; headings 9903.88.01–9903.88.15 and the 2024-review headings 9903.91.01–9903.91.14.</li>
+      <li><strong>Section 301 forced labor</strong> — USTR notice 91 FR 47318 (FR Doc. 2026-15181); HTSUS chapter 99, subchapter III, U.S. note 52, headings 9903.05.20–9903.05.84; in force 2026-07-24.</li>
+      <li><strong>Section 232</strong> — Proclamations 10908 and 11021 and the HTSUS headings they create: 9903.82.02, 9903.82.09, 9903.82.10, 9903.94.01, 9903.79.01, 9903.04.60, 9903.76.01–03.</li>
+      <li><strong>MPF and HMF</strong> — 19 CFR 24.23 and 24.24; FY2027 limits from CBP Dec. 26-14 (91 FR 48398), effective 2026-10-01.</li>
+      <li><strong>De minimis</strong> — 19 CFR 10.151 as amended by the interim final rule published 2026-06-24.</li>
+      <li><strong>IEEPA tariffs</strong> — <em>Learning Resources, Inc. v. Trump</em> and <em>Trump v. V.O.S. Selections</em>, decided 2026-02-20; duties ended by Executive Order 14389 for entries from 2026-02-24.</li>
+    </ul>
+
+    <h2>What it does not do</h2>
+    <p>It does not classify your product, value your entry, or file anything. It does not quote anti-dumping
+    or countervailing duty, partner-agency fees, exams, bonds or demurrage. It is an estimate to price a
+    purchase order with, and the page says so above every result. Classification is a legal determination
+    that CBP makes; two similar products can sit in lines with rates 15 points apart, and the rate follows the
+    line, not the description.</p>
+
+    <h2>Privacy</h2>
+    <p>All arithmetic happens in your browser. There is no account, no analytics script, no third-party
+    request, and no upload — the only thing that leaves the page is a link you copy yourself, which encodes
+    your inputs in the URL fragment. See <a href="/us-tariff-landed-cost-calculator/privacy.html">Privacy</a>.</p>
+
+    <h2>Who made it</h2>
+    <p>Tariff Desk is one of a small set of free trade tools built by an independent operator, alongside the
+    <a href="https://shining-startree.github.io/ltl-freight-class-calculator/" rel="noopener">LTL freight class
+    calculator</a>. It is funded by a paid Shopify search pack sold separately; nothing on this page is an ad,
+    and the calculator has no sponsored results.</p>
+    <p>Corrections are welcome and are the most useful thing you can send: <a href="/us-tariff-landed-cost-calculator/contact.html">contact</a>.</p>
+
+    <p style="margin-top:2em;font-family:var(--font-mono);font-size:.76rem;color:var(--color-text-muted)">
+      Rates checked 2026-12-10 · site version 2026.12 · core.js v1
+    </p>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/us-tariff-landed-cost-calculator/" style="margin-bottom:12px">
+          <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+            <rect x="1" y="1" width="42" height="42" rx="9" fill="#221C16"/>
+            <path d="M11 15h22v13H11z" fill="none" stroke="#F6F1E6" stroke-width="1.6"/>
+            <path d="M11 21h13M11 25h9" stroke="#B23327" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M15 28v5h14v-5" fill="none" stroke="#F6F1E6" stroke-width="1.6"/>
+          </svg>
+          <span class="brand-text"><strong>Tariff Desk</strong><small>US duty &amp; landed cost</small></span>
+        </a>
+        <p>Landed cost, duty stack and margin for importers who buy by the unit. Free, no account, nothing about your shipment leaves the browser.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="/us-tariff-landed-cost-calculator/">Landed cost calculator</a></li>
+          <li><a href="/us-tariff-landed-cost-calculator/air-vs-ocean/">Air vs ocean break-even</a></li>
+          <li><a href="/us-tariff-landed-cost-calculator/mpf-hmf/">MPF &amp; HMF calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Guides</h4>
+        <ul>
+          <li><a href="/us-tariff-landed-cost-calculator/guides/2026-duty-stack.html">The 2026 duty stack</a></li>
+          <li><a href="/us-tariff-landed-cost-calculator/guides/de-minimis-2026.html">De minimis is gone</a></li>
+          <li><a href="/us-tariff-landed-cost-calculator/guides/mpf-hmf-explained.html">MPF &amp; HMF explained</a></li>
+          <li><a href="/us-tariff-landed-cost-calculator/guides/section-301-lists.html">Which 301 list?</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="/us-tariff-landed-cost-calculator/about.html">About &amp; sources</a></li>
+          <li><a href="/us-tariff-landed-cost-calculator/contact.html">Contact</a></li>
+          <li><a href="/us-tariff-landed-cost-calculator/privacy.html">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Rates checked 2026-12-10 against HTSUS 2026 Revision 23, USTR notices and CBP user-fee notices. Estimates only — not legal, classification or brokerage advice. Tariff Desk is not affiliated with CBP, USTR or USITC.</p>
+      <p>© <span id="yr">2026</span> Tariff Desk</p>
+    </div>
+  </div>
+</footer>
+<script src="/us-tariff-landed-cost-calculator/site.js?v=1" defer></script>
+
+</body>
+</html>

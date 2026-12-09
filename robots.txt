@@ -1,0 +1,21 @@
+User-agent: *
+Allow: /
+
+# AI and answer-engine crawlers are welcome: the whole point is that the
+# numbers can be read, cited and checked.
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://shining-startree.github.io/us-tariff-landed-cost-calculator/sitemap.xml

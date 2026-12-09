@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US Import Tariff &amp; Landed Cost Calculator (2026) — Tariff Desk</title>
+<meta name="description" content="Free US import duty calculator: MFN duty plus Section 301, Section 232, forced-labor tariffs, MPF and HMF, with landed cost per unit, margin and break-even retail price.">
+<link rel="canonical" href="https://shining-startree.github.io/us-tariff-landed-cost-calculator/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#F6F1E6">
+<meta name="author" content="Tariff Desk">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tariff Desk">
+<meta property="og:title" content="US import tariff &amp; landed cost calculator">
+<meta property="og:description" content="Stack MFN, Section 301, 232 and CBP fees. Get landed cost per unit, margin and the retail price you need.">
+<meta property="og:url" content="https://shining-startree.github.io/us-tariff-landed-cost-calculator/">
+<meta property="og:image" content="https://shining-startree.github.io/us-tariff-landed-cost-calculator/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tariff Desk — US import tariff and landed cost calculator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="US import tariff &amp; landed cost calculator">
+<meta name="twitter:description" content="Stack MFN, Section 301, 232 and CBP fees. Get landed cost per unit, margin and the retail price you need.">
+<meta name="twitter:image" content="https://shining-startree.github.io/us-tariff-landed-cost-calculator/og-image.png">
+
+<link rel="icon" href="/us-tariff-landed-cost-calculator/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/us-tariff-landed-cost-calculator/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/us-tariff-landed-cost-calculator/apple-touch-icon.png" sizes="180x180">
+<link rel="stylesheet" href="/us-tariff-landed-cost-calculator/styles.css?v=1">
+<link rel="stylesheet" href="/us-tariff-landed-cost-calculator/tariff.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Tariff Desk — US Import Tariff & Landed Cost Calculator",
+  "url": "https://shining-startree.github.io/us-tariff-landed-cost-calculator/",
+  "description": "A free calculator that turns a supplier price, a country of origin and a Section 301 or 232 category into per-unit landed cost, the full duty stack, and the retail price you need for a given margin.",
+  "applicationCategory": "BusinessApplication",
+  "applicationSubCategory": "Import duty and landed cost calculator",
+  "operatingSystem": "Any (runs in a web browser)",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Landed cost per unit from supplier cost, freight, insurance and brokerage",
+    "MFN duty plus Section 301 China lists, the 2024 review rates, the Section 301 forced-labor duty and Section 232",
+    "Merchandise Processing Fee at the FY2027 minimum of $34.58 and maximum of $670.86",
+    "Harbor Maintenance Fee on ocean cargo only",
+    "Margin and break-even retail price at any retail price",
+    "Stacked duty chart, cost per $100 of goods, printable one-page summary",
+    "15 product presets with verified HTSUS rates; no account and no upload"
+  ],
+  "publisher": { "@type": "Organization", "name": "Tariff Desk", "url": "https://shining-startree.github.io/us-tariff-landed-cost-calculator/about.html" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is landed cost per unit?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Everything you pay to get one sellable unit into your hands, divided by the number of units: the supplier price, freight, insurance, every duty and trade-remedy tariff, the CBP user fees, brokerage and any other entry cost. It is the number you price against, not the supplier invoice." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this calculator replace a customs broker?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. It estimates the duty stack and the fees from published rates so you can price a purchase order before you commit. Classification, valuation, admissibility and any anti-dumping or countervailing deposit are decided by CBP on entry, and a licensed broker should confirm the line you file." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is Section 301 charged on my product when my supplier says there is no tariff?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Suppliers usually quote the Column 1 MFN rate, which is often low or zero, and leave out the Chapter 99 duties. Goods of China on Lists 1 to 3 pay an additional 25% and List 4A an additional 7.5%, stacked on top of the MFN rate. Since 24 July 2026, 60 economies also pay a Section 301 forced-labor duty of 10% or 12.5%, China included. A 0% MFN rate can therefore land at 37.5% or more." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I still ship under $800 duty free?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. CBP indefinitely suspended the Section 321 de minimis exemption for shipments of $800 or less arriving by every mode, effective 24 June 2026. Low-value shipments now need formal or informal entry and pay the same duties as any other import, plus the entry fee: $2.77 for an automated informal entry or the $34.58 MPF minimum for a formal one." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my MPF $34.58 and not 0.3464% of the value?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The Merchandise Processing Fee is 0.3464% of the customs value with a floor and a ceiling that CBP adjusts every October. For fiscal year 2027 the floor is $34.58, which applies to any formal entry valued at $9,984 or less, and the ceiling is $670.86, which applies at $193,665 and above. Between those two points the fee is the straight percentage." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I pay HMF on air freight?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The Harbor Maintenance Fee of 0.125% applies to commercial cargo arriving at a US seaport. Air and express courier shipments do not pay it, which is one of the few real cost differences between the modes at the entry level." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do Section 232 and Section 301 stack?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Section 232 stacks on the MFN rate and on the Section 301 China list duty, but goods under the Section 232 headings are exempt from the Section 301 forced-labor duty (heading 9903.05.90). So a Chinese steel article pays MFN plus any China list duty plus 50%, and no forced-labor 12.5%." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it cheaper to move my sourcing to Vietnam?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Often, but not by as much as the headline suggests. Vietnam pays no Section 301 China list duty, yet it does pay the 12.5% forced-labor duty, and its MFN rates are the same as China's. Run both origins through the calculator with your real unit cost, freight and MOQ before you move a purchase order." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Landed Cost Calculator", "item": "https://shining-startree.github.io/us-tariff-landed-cost-calculator/" }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="/us-tariff-landed-cost-calculator/">
+      <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+        <rect x="1" y="1" width="42" height="42" rx="9" fill="#221C16"/>
+        <path d="M11 15h22v13H11z" fill="none" stroke="#F6F1E6" stroke-width="1.6"/>
+        <path d="M11 21h13M11 25h9" stroke="#B23327" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M15 28v5h14v-5" fill="none" stroke="#F6F1E6" stroke-width="1.6"/>
+        <path d="M32 9v5M29.5 11.5h5" stroke="#B23327" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-text">
+        <strong>Tariff Desk</strong>
+        <small>US duty &amp; landed cost</small>
+      </span>
+    </a>
+    <div class="header-actions">
+      <nav class="header-nav" aria-label="Main">
+        <a href="/us-tariff-landed-cost-calculator/" class="is-current" aria-current="page">Calculator</a>
+        <a href="/us-tariff-landed-cost-calculator/air-vs-ocean/">Air vs ocean</a>
+        <a href="/us-tariff-landed-cost-calculator/mpf-hmf/">MPF &amp; HMF</a>
+        <a href="/us-tariff-landed-cost-calculator/guides/">Guides</a>
+        <a href="/us-tariff-landed-cost-calculator/about.html">About</a>
+      </nav>
+      <span class="pill">Free · no signup</span>
+    </div>
+  </div>
+  <nav class="mobile-nav" aria-label="Main (compact)">
+    <div class="wrap">
+      <a href="/us-tariff-landed-cost-calculator/">Calculator</a>
+      <a href="/us-tariff-landed-cost-calculator/air-vs-ocean/">Air vs ocean</a>
+      <a href="/us-tariff-landed-cost-calculator/mpf-hmf/">MPF &amp; HMF</a>
+      <a href="/us-tariff-landed-cost-calculator/guides/">Guides</a>
+      <a href="/us-tariff-landed-cost-calculator/about.html">About</a>
+    </div>
+  </nav>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">US import duty · Section 301 · 232 · MPF · HMF</p>
+    <h1>What does one unit actually <em>land</em> at?</h1>
+    <p class="lede">
+      Enter the supplier price, the country of origin and the trade-remedy category. Tariff Desk stacks
+      the <strong>MFN rate, Section 301, Section 232 and the CBP fees</strong> the way an entry is
+      liquidated, then gives you the landed cost of a single unit and the retail price you need to keep
+      your margin. Built on HTSUS 2026 Revision 23 — no account, no upload, no cap.
+    </p>
+    <ul class="chips" role="list">
+      <li>15 verified product presets</li>
+      <li>2026 duty stack</li>
+      <li>Per-unit landed cost</li>
+      <li>Margin &amp; break-even</li>
+      <li>One-page print sheet</li>
+    </ul>
+  </div>
+</section>
+
+<section class="tool" id="tool">
+  <div class="wrap">
+    <div class="card preset-card">
+      <div class="preset-head">
+        <h2>Start from a product</h2>
+        <span>rates verified · HTSUS 2026 Rev 23</span>
+      </div>
+      <div class="presets" id="presets" role="group" aria-label="Product presets"></div>
+      <p class="preset-meta" id="preset-meta" aria-live="polite">
+        Pick a product to fill in its HTS line, MFN rate and Section 301 category — or set every field yourself below.
+      </p>
+    </div>
+
+    <div class="tool-layout">
+      <form class="card calc-form" id="calc-form" novalidate autocomplete="off">
+        <fieldset class="form-group">
+          <legend><span class="n">1</span> The shipment</legend>
+          <div class="grid-2">
+            <div class="field">
+              <label for="unit-cost">Supplier price per unit</label>
+              <div class="input-wrap has-prefix"><span class="prefix">$</span>
+                <input id="unit-cost" type="number" min="0" step="0.01" value="4" inputmode="decimal">
+              </div>
+              <span class="field-hint">What you pay the factory, FOB.</span>
+            </div>
+            <div class="field">
+              <label for="qty">Units in the shipment</label>
+              <div class="input-wrap"><input id="qty" type="number" min="0" step="1" value="500" inputmode="numeric"><span class="unit">pcs</span></div>
+              <span class="field-hint">One purchase order, one entry.</span>
+            </div>
+            <div class="field">
+              <label for="freight">Freight to the US</label>
+              <div class="input-wrap has-prefix"><span class="prefix">$</span><input id="freight" type="number" min="0" step="1" value="600" inputmode="decimal"></div>
+              <span class="field-hint">Whole shipment. Not dutiable in the US.</span>
+            </div>
+            <div class="field">
+              <label for="insurance">Cargo insurance</label>
+              <div class="input-wrap has-prefix"><span class="prefix">$</span><input id="insurance" type="number" min="0" step="1" value="50" inputmode="decimal"></div>
+              <span class="field-hint">Usually 0.3–0.6% of the goods value.</span>
+            </div>
+            <div class="field span-2">
+              <span class="field-label" id="mode-label">Mode of transport</span>
+              <div class="seg" role="group" aria-labelledby="mode-label" data-seg="mode">
+                <button type="button" data-mode="ocean" aria-pressed="true">Ocean</button>
+                <button type="button" data-mode="air" aria-pressed="false">Air</button>
+                <button type="button" data-mode="courier" aria-pressed="false">Courier</button>
+              </div>
+              <span class="field-hint">Only ocean cargo pays the 0.125% Harbor Maintenance Fee.</span>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-group">
+          <legend><span class="n">2</span> Duties</legend>
+          <div class="grid-2">
+            <div class="field span-2">
+              <label for="origin">Country of origin</label>
+              <select id="origin"></select>
+              <span class="field-hint">Where the goods were made, not where they shipped from. Sets the Section 301 forced-labor rate.</span>
+            </div>
+            <div class="field span-2 slider-field">
+              <div class="slider-top">
+                <label for="mfn">MFN (Column 1) duty rate</label>
+                <span class="slider-value"><span id="mfn-out">16.5</span>%</span>
+              </div>
+              <input id="mfn-range" type="range" min="0" max="40" step="0.1" value="16.5" aria-label="MFN duty rate percent">
+              <div class="input-wrap"><input id="mfn" type="number" min="0" max="1000" step="0.1" value="16.5" inputmode="decimal"><span class="unit">%</span></div>
+            </div>
+            <div class="field span-2">
+              <label for="s301">Section 301 China list</label>
+              <select id="s301"></select>
+              <span class="field-hint">Applies to goods of China only. The 2024-review rates replace the list rate for covered products.</span>
+            </div>
+            <div class="field span-2" id="s301-custom-wrap" hidden>
+              <label for="s301-custom">Section 301 rate you were given</label>
+              <div class="input-wrap"><input id="s301-custom" type="number" min="0" max="1000" step="0.1" value="0" inputmode="decimal"><span class="unit">%</span></div>
+            </div>
+            <div class="field span-2">
+              <label for="s232">Section 232 (national security) tariff</label>
+              <select id="s232"></select>
+              <span class="field-hint">Charged on the full customs value of the article. Replaces the forced-labor duty; stacks on MFN and 301.</span>
+            </div>
+            <div class="field span-2" id="s232-custom-wrap" hidden>
+              <label for="s232-custom">Section 232 rate you were given</label>
+              <div class="input-wrap"><input id="s232-custom" type="number" min="0" max="1000" step="0.1" value="0" inputmode="decimal"><span class="unit">%</span></div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-group">
+          <legend><span class="n">3</span> Entry fees</legend>
+          <div class="grid-2">
+            <div class="field span-2">
+              <span class="field-label" id="entry-label">Entry type</span>
+              <div class="seg" role="group" aria-labelledby="entry-label" data-seg="entry">
+                <button type="button" data-entry="auto" aria-pressed="true">Auto</button>
+                <button type="button" data-entry="formal" aria-pressed="false">Formal</button>
+                <button type="button" data-entry="informal" aria-pressed="false">Informal</button>
+              </div>
+              <span class="field-hint">Auto uses informal entry at $2,500 or less and formal above it.</span>
+            </div>
+            <div class="field">
+              <label for="broker">Customs brokerage</label>
+              <div class="input-wrap has-prefix"><span class="prefix">$</span><input id="broker" type="number" min="0" step="1" value="150" inputmode="decimal"></div>
+              <span class="field-hint">Per entry. A typical US broker charges $125–$200.</span>
+            </div>
+            <div class="field">
+              <label for="other">Bond, ISF &amp; other</label>
+              <div class="input-wrap has-prefix"><span class="prefix">$</span><input id="other" type="number" min="0" step="1" value="0" inputmode="decimal"></div>
+              <span class="field-hint">ISF filing, single-entry bond, delivery order.</span>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-actions no-print" style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn btn-ghost btn-sm" id="example-btn">Load a full example</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="reset-btn">Reset</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="share-btn">Copy a link to these numbers</button>
+        </div>
+      </form>
+
+      <aside class="result" id="result" aria-label="Landed cost result">
+        <div class="result-inner">
+          <div class="result-head">
+            <span class="label">Landed cost / unit</span>
+            <span class="stamp">Estimate</span>
+          </div>
+          <div class="landed-big" id="res-per-unit"><span class="cur">$</span>—<span class="per">/unit</span></div>
+          <div class="result-sub" id="res-sub"></div>
+
+          <div class="stack-wrap">
+            <div class="stack" id="stack" role="img" aria-label="Duty stack"></div>
+            <div class="stack-note"><span>$0</span><span id="stack-mid">cost per unit</span><span id="stack-max">$0</span></div>
+          </div>
+
+          <div class="stack-legend" id="legend"></div>
+
+          <div class="result-total">
+            <span class="k">Total to land <span id="res-qty-label">the shipment</span></span>
+            <span class="v" id="res-total">—</span>
+          </div>
+
+          <div class="per100" id="per100">
+            <div class="hd">Where every $100 of goods goes</div>
+            <div class="per100-bar" id="per100-bar"></div>
+            <div class="per100-foot"><span>Duty &amp; fees</span><b id="per100-total">—</b></div>
+          </div>
+
+          <div class="margin-block">
+            <div class="hd"><span>Retail price / unit</span><b id="retail-out">$24.00</b></div>
+            <div class="margin-row">
+              <input id="retail-range" type="range" min="0" max="100" step="0.5" value="24" aria-label="Retail price per unit">
+              <input id="retail" type="number" min="0" step="0.5" value="24" inputmode="decimal" aria-label="Retail price per unit in dollars">
+            </div>
+            <p class="margin-verdict" id="margin-verdict" aria-live="polite"></p>
+          </div>
+
+          <ul class="notes" id="notes" aria-live="polite"></ul>
+
+          <div class="result-actions no-print">
+            <button type="button" class="btn btn-primary" id="print-btn">Print summary</button>
+            <button type="button" class="btn btn-ghost" id="copy-btn">Copy</button>
+          </div>
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+          <p class="disclaimer" id="disclaimer"></p>
+        </div>
+      </aside>
+    </div>
+
+    <section id="print-sheet" aria-hidden="true"></section>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">01 — the rules changed</span>
+      <h2>Eight years of tariff layers, and where your product sits</h2>
+      <p>Each layer below is still in force unless noted. The calculator applies them in this order, because
+      that is the order an entry is liquidated in.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item is-red"><span class="yr">2018</span><span class="tx"><b>Section 301 China</b>Lists 1–3: +25% on $250bn of goods.</span></div>
+      <div class="tl-item is-red"><span class="yr">2019–20</span><span class="tx"><b>List 4A</b>+7.5% on $120bn, mostly consumer goods. List 4B suspended.</span></div>
+      <div class="tl-item is-red"><span class="yr">2024–26</span><span class="tx"><b>Four-year review</b>EVs 100%, batteries and magnets 25%, from 1 Jan 2026.</span></div>
+      <div class="tl-item is-red"><span class="yr">2026 · Feb</span><span class="tx"><b>IEEPA tariffs struck down</b>Reciprocal duties ended on 24 Feb. Refunds via CAPE.</span></div>
+      <div class="tl-item is-red"><span class="yr">2026 · Jun</span><span class="tx"><b>De minimis suspended</b>No more $800 free entry, every mode.</span></div>
+      <div class="tl-item is-red"><span class="yr">2026 · Jul</span><span class="tx"><b>Forced-labor 301</b>+10% or 12.5% on 60 economies, from 24 Jul.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">02 — how the number is built</span>
+      <h2>Four lines a broker reads, and one they don't</h2>
+      <p>Duty is charged on the customs value of the goods — what you paid the factory — not on freight, and not
+      on your retail price. That single fact is where most spreadsheets go wrong.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="card feature">
+        <span class="k">line 1 · base</span>
+        <div class="big" id="k-mfn">16.5%</div>
+        <h3>MFN duty</h3>
+        <p>The Column 1 general rate for your HTS line. Often Free, sometimes 17.6%. It never disappears just because the goods are cheap.</p>
+      </div>
+      <div class="card feature">
+        <span class="k">line 2 · trade remedy</span>
+        <div class="big" id="k-trade">+20%</div>
+        <h3>Section 301 &amp; 232</h3>
+        <p>Chapter 99 duties that stack on the MFN rate. China lists add 7.5–25%, the forced-labor action adds 10–12.5%, and 232 replaces that last one.</p>
+      </div>
+      <div class="card feature">
+        <span class="k">line 3 · user fees</span>
+        <div class="big">0.3464%</div>
+        <h3>MPF &amp; HMF</h3>
+        <p>MPF rides on the customs value with a floor of $34.58 and a ceiling of $670.86; HMF is 0.125% and only on ocean cargo. Neither is a duty.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">03 — questions</span>
+      <h2>What importers ask before they sign the PO</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>What is landed cost per unit?</summary>
+        <div class="ans"><p>Everything you pay to get one sellable unit into your hands, divided by the number of units: supplier price, freight, insurance, every duty and trade-remedy tariff, the CBP user fees, brokerage and any other entry cost. It is the number you price against — not the supplier invoice.</p></div>
+      </details>
+      <details>
+        <summary>Does this calculator replace a customs broker?</summary>
+        <div class="ans"><p>No. It estimates the stack from published rates so you can price a purchase order before you commit. Classification, valuation, admissibility and any AD/CVD deposit are decided by CBP on entry, and a licensed broker should confirm the line you file.</p></div>
+      </details>
+      <details>
+        <summary>Why is Section 301 charged when my supplier says there is no tariff?</summary>
+        <div class="ans"><p>Suppliers usually quote the Column 1 MFN rate, which is often low or zero, and leave out the Chapter 99 duties. Goods of China on Lists 1–3 pay an additional 25%, List 4A an additional 7.5%, and since 24 July 2026 most origins pay a 12.5% forced-labor duty. A 0% MFN rate can land at 37.5% or more.</p></div>
+      </details>
+      <details>
+        <summary>Can I still ship under $800 duty free?</summary>
+        <div class="ans"><p>No. CBP indefinitely suspended the Section 321 de minimis exemption for shipments of $800 or less by every mode, effective 24 June 2026. Low-value shipments need formal or informal entry and pay the same duties, plus the entry fee.</p></div>
+      </details>
+      <details>
+        <summary>Why is my MPF $34.58 instead of 0.3464%?</summary>
+        <div class="ans"><p>Because 0.3464% of your value is below the fiscal-year 2027 floor of $34.58, which applies to formal entries valued at $9,984 or less. At $193,665 and above the fee is capped at $670.86. Between the two it is the straight percentage.</p></div>
+      </details>
+      <details>
+        <summary>Do I pay HMF on air freight?</summary>
+        <div class="ans"><p>No. The Harbor Maintenance Fee of 0.125% applies to commercial cargo arriving at a US seaport. Air and courier shipments do not pay it.</p></div>
+      </details>
+      <details>
+        <summary>Do Section 232 and Section 301 stack?</summary>
+        <div class="ans"><p>Section 232 stacks on MFN and on the Section 301 China list duty, but 232 goods are exempt from the forced-labor duty under heading <code>9903.05.90</code>. A Chinese steel article pays MFN plus any China list duty plus 50%, and no forced-labor 12.5%.</p></div>
+      </details>
+      <details>
+        <summary>Should I move sourcing to Vietnam?</summary>
+        <div class="ans"><p>Often, but not by the headline. Vietnam pays no China list duty, yet pays the 12.5% forced-labor duty, and its MFN rates are the same. Run both origins with your real unit cost, freight and MOQ before moving a PO.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">04 — keep going</span>
+      <h2>The rest of the desk</h2>
+    </div>
+    <div class="hub-grid">
+      <a class="card hub-card" href="/us-tariff-landed-cost-calculator/air-vs-ocean/">
+        <span class="kicker">tool</span>
+        <h3>Air vs ocean break-even</h3>
+        <p>When does faster freight pay for itself? Compare cost per unit including the carrying cost of the extra days at sea.</p>
+        <span class="go">Open the calculator →</span>
+      </a>
+      <a class="card hub-card" href="/us-tariff-landed-cost-calculator/mpf-hmf/">
+        <span class="kicker">tool</span>
+        <h3>MPF &amp; HMF calculator</h3>
+        <p>The two CBP user fees on their own, with the fiscal-year limits, the informal-entry branch and a fee curve.</p>
+        <span class="go">Open the calculator →</span>
+      </a>
+      <a class="card hub-card" href="/us-tariff-landed-cost-calculator/guides/2026-duty-stack.html">
+        <span class="kicker">guide</span>
+        <h3>The 2026 duty stack</h3>
+        <p>MFN, 301, 232 and the forced-labor action in one diagram — with the stacking rules and the headings to cite.</p>
+        <span class="go">Read the guide →</span>
+      </a>
+      <a class="card hub-card" href="/us-tariff-landed-cost-calculator/guides/de-minimis-2026.html">
+        <span class="kicker">guide</span>
+        <h3>De minimis is gone</h3>
+        <p>What the June 2026 suspension changed for samples, replacement parts and DTC parcels.</p>
+        <span class="go">Read the guide →</span>
+      </a>
+      <a class="card hub-card" href="/us-tariff-landed-cost-calculator/guides/mpf-hmf-explained.html">
+        <span class="kicker">guide</span>
+        <h3>MPF &amp; HMF explained</h3>
+        <p>Why the floor and ceiling matter, when informal entry is cheaper, and where the 0.125% hits.</p>
+        <span class="go">Read the guide →</span>
+      </a>
+      <a class="card hub-card" href="/us-tariff-landed-cost-calculator/guides/section-301-lists.html">
+        <span class="kicker">guide</span>
+        <h3>Which Section 301 list?</h3>
+        <p>Lists 1 to 4A, the 2024-review increases and the 2026 forced-labor overlay, by heading.</p>
+        <span class="go">Read the guide →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="banner">
+      <div>
+        <h3>Pricing a whole catalogue, not one SKU?</h3>
+        <p>The Shopify AI Search Pack collects the schema, feed and copy patterns we use to make product pages legible to AI search — the other half of making an imported product sell after it lands.</p>
+      </div>
+      <div class="banner-links">
+        <a class="btn btn-primary" href="https://starlightseolab.gumroad.com/l/shopify-ai-search-pack" rel="noopener">Get the pack</a>
+        <a class="btn btn-ghost" href="https://shining-startree.github.io/ltl-freight-class-calculator/" rel="noopener">LTL freight class calculator</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/us-tariff-landed-cost-calculator/" style="margin-bottom:12px">
+          <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+            <rect x="1" y="1" width="42" height="42" rx="9" fill="#221C16"/>
+            <path d="M11 15h22v13H11z" fill="none" stroke="#F6F1E6" stroke-width="1.6"/>
+            <path d="M11 21h13M11 25h9" stroke="#B23327" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M15 28v5h14v-5" fill="none" stroke="#F6F1E6" stroke-width="1.6"/>
+          </svg>
+          <span class="brand-text"><strong>Tariff Desk</strong><small>US duty &amp; landed cost</small></span>
+        </a>
+        <p>Landed cost, duty stack and margin for importers who buy by the unit. Free, no account, nothing about your shipment leaves the browser.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="/us-tariff-landed-cost-calculator/">Landed cost calculator</a></li>
+          <li><a href="/us-tariff-landed-cost-calculator/air-vs-ocean/">Air vs ocean break-even</a></li>
+          <li><a href="/us-tariff-landed-cost-calculator/mpf-hmf/">MPF &amp; HMF calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Guides</h4>
+        <ul>
+          <li><a href="/us-tariff-landed-cost-calculator/guides/2026-duty-stack.html">The 2026 duty stack</a></li>
+          <li><a href="/us-tariff-landed-cost-calculator/guides/de-minimis-2026.html">De minimis is gone</a></li>
+          <li><a href="/us-tariff-landed-cost-calculator/guides/mpf-hmf-explained.html">MPF &amp; HMF explained</a></li>
+          <li><a href="/us-tariff-landed-cost-calculator/guides/section-301-lists.html">Which 301 list?</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="/us-tariff-landed-cost-calculator/about.html">About &amp; sources</a></li>
+          <li><a href="/us-tariff-landed-cost-calculator/contact.html">Contact</a></li>
+          <li><a href="/us-tariff-landed-cost-calculator/privacy.html">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Rates checked 2026-12-10 against HTSUS 2026 Revision 23, USTR notices and CBP user-fee notices. Estimates only — not legal, classification or brokerage advice. Tariff Desk is not affiliated with CBP, USTR or USITC.</p>
+      <p>© <span id="yr">2026</span> Tariff Desk</p>
+    </div>
+  </div>
+</footer>
+<script src="/us-tariff-landed-cost-calculator/site.js?v=1" defer></script>
+
+</body>
+</html>

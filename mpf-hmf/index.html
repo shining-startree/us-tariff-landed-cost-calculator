@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MPF &amp; HMF Calculator (FY2027 limits) — Tariff Desk</title>
+<meta name="description" content="Merchandise Processing Fee and Harbor Maintenance Fee calculator with the FY2027 minimum of $34.58 and maximum of $670.86, the informal-entry flat fee and a fee curve.">
+<link rel="canonical" href="https://shining-startree.github.io/us-tariff-landed-cost-calculator/mpf-hmf/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#F6F1E6">
+<meta name="author" content="Tariff Desk">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tariff Desk">
+<meta property="og:title" content="MPF &amp; HMF calculator — FY2027 limits">
+<meta property="og:description" content="0.3464% with a $34.58 floor and $670.86 ceiling, HMF on ocean cargo, informal entry at $2.77.">
+<meta property="og:url" content="https://shining-startree.github.io/us-tariff-landed-cost-calculator/mpf-hmf/">
+<meta property="og:image" content="https://shining-startree.github.io/us-tariff-landed-cost-calculator/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tariff Desk — US import tariff and landed cost calculator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MPF &amp; HMF calculator — FY2027 limits">
+<meta name="twitter:description" content="0.3464% with a $34.58 floor and $670.86 ceiling, HMF on ocean cargo, informal entry at $2.77.">
+<meta name="twitter:image" content="https://shining-startree.github.io/us-tariff-landed-cost-calculator/og-image.png">
+
+<link rel="icon" href="/us-tariff-landed-cost-calculator/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/us-tariff-landed-cost-calculator/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/us-tariff-landed-cost-calculator/apple-touch-icon.png" sizes="180x180">
+<link rel="stylesheet" href="/us-tariff-landed-cost-calculator/styles.css?v=1">
+<link rel="stylesheet" href="/us-tariff-landed-cost-calculator/tariff.css?v=1">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="/us-tariff-landed-cost-calculator/">
+      <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+        <rect x="1" y="1" width="42" height="42" rx="9" fill="#221C16"/>
+        <path d="M11 15h22v13H11z" fill="none" stroke="#F6F1E6" stroke-width="1.6"/>
+        <path d="M11 21h13M11 25h9" stroke="#B23327" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M15 28v5h14v-5" fill="none" stroke="#F6F1E6" stroke-width="1.6"/>
+        <path d="M32 9v5M29.5 11.5h5" stroke="#B23327" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-text">
+        <strong>Tariff Desk</strong>
+        <small>US duty &amp; landed cost</small>
+      </span>
+    </a>
+    <div class="header-actions">
+      <nav class="header-nav" aria-label="Main">
+        <a href="/us-tariff-landed-cost-calculator/">Calculator</a>
+        <a href="/us-tariff-landed-cost-calculator/air-vs-ocean/">Air vs ocean</a>
+        <a href="/us-tariff-landed-cost-calculator/mpf-hmf/" class="is-current" aria-current="page">MPF &amp; HMF</a>
+        <a href="/us-tariff-landed-cost-calculator/guides/">Guides</a>
+        <a href="/us-tariff-landed-cost-calculator/about.html">About</a>
+      </nav>
+      <span class="pill">Free · no signup</span>
+    </div>
+  </div>
+  <nav class="mobile-nav" aria-label="Main (compact)">
+    <div class="wrap">
+      <a href="/us-tariff-landed-cost-calculator/">Calculator</a>
+      <a href="/us-tariff-landed-cost-calculator/air-vs-ocean/">Air vs ocean</a>
+      <a href="/us-tariff-landed-cost-calculator/mpf-hmf/">MPF &amp; HMF</a>
+      <a href="/us-tariff-landed-cost-calculator/guides/">Guides</a>
+      <a href="/us-tariff-landed-cost-calculator/about.html">About</a>
+    </div>
+  </nav>
+</header>
+<main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <p class="crumbs"><a href="/us-tariff-landed-cost-calculator/">Calculator</a><span>/</span>MPF &amp; HMF</p>
+    <h1>MPF &amp; HMF, without the guesswork</h1>
+    <p class="lede">Two CBP user fees, two very different shapes. One has a floor and a ceiling that CBP resets
+    every October; the other only exists if your cargo arrived by sea. Here is the arithmetic, the fiscal-year
+    2027 limits, and the curve they create.</p>
+  </div>
+</section>
+
+<section class="tool">
+  <div class="wrap">
+    <div class="tool-layout">
+      <form class="card calc-form" id="fee-form" novalidate autocomplete="off">
+        <fieldset class="form-group">
+          <legend><span class="n">1</span> The entry</legend>
+          <div class="grid-2">
+            <div class="field span-2">
+              <label for="f-value">Customs value of the entry</label>
+              <div class="input-wrap has-prefix"><span class="prefix">$</span><input id="f-value" type="number" min="0" step="1" value="42000" inputmode="decimal"></div>
+              <span class="field-hint">Goods value only. Freight and insurance are not part of it.</span>
+            </div>
+            <div class="field span-2">
+              <span class="field-label" id="f-entry-label">Entry type</span>
+              <div class="seg" role="group" aria-labelledby="f-entry-label" data-seg="fentry">
+                <button type="button" data-fentry="auto" aria-pressed="true">Auto</button>
+                <button type="button" data-fentry="formal" aria-pressed="false">Formal</button>
+                <button type="button" data-fentry="informal" aria-pressed="false">Informal</button>
+              </div>
+              <span class="field-hint">Formal entry above $2,500. Informal is a flat fee, not a percentage.</span>
+            </div>
+            <div class="field span-2">
+              <span class="field-label" id="f-mode-label">How it arrives</span>
+              <div class="seg" role="group" aria-labelledby="f-mode-label" data-seg="fmode">
+                <button type="button" data-fmode="ocean" aria-pressed="true">Ocean</button>
+                <button type="button" data-fmode="air" aria-pressed="false">Air / courier</button>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+        <fieldset class="form-group" style="margin-bottom:0">
+          <legend><span class="n">2</span> Fiscal year</legend>
+          <div class="field">
+            <label for="f-fy">Limits in force</label>
+            <select id="f-fy">
+              <option value="2027" selected>FY2027 — from 1 Oct 2026</option>
+              <option value="2026">FY2026 — 1 Oct 2025 to 30 Sep 2026</option>
+            </select>
+            <span class="field-hint">CBP resets the floor and ceiling every 1 October under the FAST Act.</span>
+          </div>
+        </fieldset>
+      </form>
+
+      <aside class="result" aria-label="Fee result">
+        <div class="result-inner">
+          <div class="result-head"><span class="label">Fees on this entry</span><span class="stamp">FY2027</span></div>
+          <div class="landed-big" id="fee-total"><span class="cur">$</span>—</div>
+          <div class="result-sub" id="fee-sub"></div>
+          <div class="stack-legend" id="fee-legend"></div>
+          <div class="per100">
+            <div class="hd">Effective fee rate</div>
+            <div class="per100-foot" style="margin-top:0"><span id="fee-eff-label">of customs value</span><b id="fee-eff">—</b></div>
+          </div>
+          <div id="fee-chart" style="margin-top:16px;position:relative;z-index:1"></div>
+          <ul class="notes" id="fee-notes"></ul>
+          <p class="disclaimer">Fees only. Duties, brokerage and AD/CVD are not included; see the landed cost calculator for the full stack.</p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="card card-pad" style="margin-top:20px">
+      <h2 style="font-size:1.06rem;margin-bottom:10px">The same entry at different values</h2>
+      <div class="table-wrap">
+        <table class="mini-table" id="fee-table" style="width:100%;border-collapse:collapse;font-size:.86rem">
+          <thead>
+            <tr><th style="text-align:left;padding:8px 10px;border-bottom:1px solid var(--color-border)">Customs value</th>
+            <th style="text-align:right;padding:8px 10px;border-bottom:1px solid var(--color-border)">MPF</th>
+            <th style="text-align:right;padding:8px 10px;border-bottom:1px solid var(--color-border)">MPF as % of value</th>
+            <th style="text-align:right;padding:8px 10px;border-bottom:1px solid var(--color-border)">HMF (ocean)</th>
+            <th style="text-align:right;padding:8px 10px;border-bottom:1px solid var(--color-border)">Fees total</th></tr>
+          </thead>
+          <tbody id="fee-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap prose" style="max-width:78ch">
+    <h2>Why the floor and the ceiling exist</h2>
+    <p>MPF pays for CBP's processing of a formal entry. Congress set it as a percentage of value so that big
+    entries carry more of the cost, then added a floor and a ceiling so that tiny entries are still worth
+    processing and very large entries are not penalised without limit. The FAST Act ties both limits to the
+    CPI, so they rise every October while the 0.3464% rate itself has not moved since 2017.</p>
+    <table>
+      <thead><tr><th>Limit</th><th class="n">FY2026</th><th class="n">FY2027</th></tr></thead>
+      <tbody>
+        <tr><td>MPF ad valorem rate</td><td class="n">0.3464%</td><td class="n">0.3464%</td></tr>
+        <tr><td>Minimum (formal entry)</td><td class="n">$33.58</td><td class="n">$34.58</td></tr>
+        <tr><td>Value at which the minimum applies</td><td class="n">≤ $9,694</td><td class="n">≤ $9,984</td></tr>
+        <tr><td>Maximum (formal entry)</td><td class="n">$651.50</td><td class="n">$670.86</td></tr>
+        <tr><td>Value at which the maximum applies</td><td class="n">≥ $188,077</td><td class="n">≥ $193,665</td></tr>
+        <tr><td>Informal entry, automated</td><td class="n">$2.69</td><td class="n">$2.77</td></tr>
+        <tr><td>HMF rate (ocean cargo)</td><td class="n">0.125%</td><td class="n">0.125%</td></tr>
+      </tbody>
+    </table>
+    <p>Sources: CBP Dec. 25-10 (90 FR 34665) and CBP Dec. 26-14 (91 FR 48398); 19 CFR 24.23 and 24.24.</p>
+    <h3>The one tactic worth knowing</h3>
+    <p>An entry valued at or under $2,500 can be filed as an informal entry, which pays the flat $2.77 instead
+    of 0.3464%. On a $2,000 entry that is a saving of $27.35, and it comes with lighter paperwork. Splitting
+    one shipment into several entries purely to get under $2,500 is a different matter: CBP can treat it as an
+    attempt to avoid the fee, and the goods are one entry when they arrive on one carrier's manifest.</p>
+  </div>
+</section>
+
+<script src="/us-tariff-landed-cost-calculator/fees.js?v=1" defer></script>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/us-tariff-landed-cost-calculator/" style="margin-bottom:12px">
+          <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+            <rect x="1" y="1" width="42" height="42" rx="9" fill="#221C16"/>
+            <path d="M11 15h22v13H11z" fill="none" stroke="#F6F1E6" stroke-width="1.6"/>
+            <path d="M11 21h13M11 25h9" stroke="#B23327" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M15 28v5h14v-5" fill="none" stroke="#F6F1E6" stroke-width="1.6"/>
+          </svg>
+          <span class="brand-text"><strong>Tariff Desk</strong><small>US duty &amp; landed cost</small></span>
+        </a>
+        <p>Landed cost, duty stack and margin for importers who buy by the unit. Free, no account, nothing about your shipment leaves the browser.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="/us-tariff-landed-cost-calculator/">Landed cost calculator</a></li>
+          <li><a href="/us-tariff-landed-cost-calculator/air-vs-ocean/">Air vs ocean break-even</a></li>
+          <li><a href="/us-tariff-landed-cost-calculator/mpf-hmf/">MPF &amp; HMF calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Guides</h4>
+        <ul>
+          <li><a href="/us-tariff-landed-cost-calculator/guides/2026-duty-stack.html">The 2026 duty stack</a></li>
+          <li><a href="/us-tariff-landed-cost-calculator/guides/de-minimis-2026.html">De minimis is gone</a></li>
+          <li><a href="/us-tariff-landed-cost-calculator/guides/mpf-hmf-explained.html">MPF &amp; HMF explained</a></li>
+          <li><a href="/us-tariff-landed-cost-calculator/guides/section-301-lists.html">Which 301 list?</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="/us-tariff-landed-cost-calculator/about.html">About &amp; sources</a></li>
+          <li><a href="/us-tariff-landed-cost-calculator/contact.html">Contact</a></li>
+          <li><a href="/us-tariff-landed-cost-calculator/privacy.html">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Rates checked 2026-12-10 against HTSUS 2026 Revision 23, USTR notices and CBP user-fee notices. Estimates only — not legal, classification or brokerage advice. Tariff Desk is not affiliated with CBP, USTR or USITC.</p>
+      <p>© <span id="yr">2026</span> Tariff Desk</p>
+    </div>
+  </div>
+</footer>
+<script src="/us-tariff-landed-cost-calculator/site.js?v=1" defer></script>
+
+</body>
+</html>

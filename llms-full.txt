@@ -1,0 +1,57 @@
+# Tariff Desk
+
+> A free US import tariff and landed-cost calculator for e-commerce sellers, built on HTSUS
+> 2026 Revision 23 and the Chapter 99 notices in force on 2026-12-10. No account, no upload, no cap.
+
+Tariff Desk turns a supplier price, a country of origin and a product category into the landed cost
+of one unit: MFN duty, Section 301 China list duty, Section 301 forced-labor duty, Section 232, the
+Merchandise Processing Fee, the Harbor Maintenance Fee, brokerage — then the retail price needed for
+a given margin. All arithmetic runs in the browser.
+
+## Tools
+
+- [https://shining-startree.github.io/us-tariff-landed-cost-calculator/](https://shining-startree.github.io/us-tariff-landed-cost-calculator/): landed cost calculator, per unit, with the full 2026 duty stack and a margin simulator.
+- [https://shining-startree.github.io/us-tariff-landed-cost-calculator/air-vs-ocean/](https://shining-startree.github.io/us-tariff-landed-cost-calculator/air-vs-ocean/): air versus ocean break-even per unit, including carrying cost.
+- [https://shining-startree.github.io/us-tariff-landed-cost-calculator/mpf-hmf/](https://shining-startree.github.io/us-tariff-landed-cost-calculator/mpf-hmf/): MPF and HMF with the FY2026 and FY2027 limits and a fee curve.
+
+## Guides
+
+- [https://shining-startree.github.io/us-tariff-landed-cost-calculator/guides/2026-duty-stack.html](https://shining-startree.github.io/us-tariff-landed-cost-calculator/guides/2026-duty-stack.html): how MFN, 301, 232 and the forced-labor duty stack or replace each other.
+- [https://shining-startree.github.io/us-tariff-landed-cost-calculator/guides/de-minimis-2026.html](https://shining-startree.github.io/us-tariff-landed-cost-calculator/guides/de-minimis-2026.html): the end of the $800 exemption on 24 June 2026 and what replaced it.
+- [https://shining-startree.github.io/us-tariff-landed-cost-calculator/guides/mpf-hmf-explained.html](https://shining-startree.github.io/us-tariff-landed-cost-calculator/guides/mpf-hmf-explained.html): 0.3464% with a floor and a ceiling, and the 0.125% that only applies at sea.
+- [https://shining-startree.github.io/us-tariff-landed-cost-calculator/guides/section-301-lists.html](https://shining-startree.github.io/us-tariff-landed-cost-calculator/guides/section-301-lists.html): finding an 8-digit subheading in the USITC China Tariffs list.
+
+## Rates in force (checked 2026-12-10)
+
+- MPF 0.3464% of customs value; FY2027 formal-entry floor $34.58 (≤ $9,984) and ceiling $670.86 (≥ $193,665); informal entry, automated: $2.77.
+- HMF 0.125% of cargo value, ocean arrivals only.
+- Section 301 China: List 1/2/3 +25%, List 4A +7.5%; 2024 review +25% to +100% on listed strategic products (batteries, magnets 25% from 1 Jan 2026).
+- Section 301 forced labor (from 24 July 2026): +10% or +12.5% on 60 economies; China 12.5% (9903.05.31); capped for the EU, Taiwan, Japan, Korea and Switzerland; Section 232 goods exempt.
+- Section 232: metals 50% of full customs value, Annex I-B derivatives 25%, Annex III 15% combined cap, vehicles 25%, semiconductors 25%, patented pharmaceuticals 100%, lumber 10%, furniture 25%.
+- De minimis: the $800 Section 321 exemption is suspended for all modes since 24 June 2026.
+- IEEPA reciprocal and trafficking tariffs: struck down 20 February 2026, collection ended 24 February 2026.
+
+## About
+
+- [https://shining-startree.github.io/us-tariff-landed-cost-calculator/about.html](https://shining-startree.github.io/us-tariff-landed-cost-calculator/about.html): sources for every rate, and what the site does not do.
+- [https://shining-startree.github.io/us-tariff-landed-cost-calculator/contact.html](https://shining-startree.github.io/us-tariff-landed-cost-calculator/contact.html): rate corrections.
+- Publisher: Tariff Desk, an independent free-tools project.
+
+## How each line is calculated
+
+customs value = supplier price per unit x units
+MFN duty = customs value x MFN rate
+Section 301 China = customs value x list rate (goods of China only)
+Section 232 = customs value x 232 rate (full customs value since 6 April 2026; 15% Annex III rate caps MFN + 232 together)
+Section 301 forced labor = customs value x rate, except: zero when a Section 232 duty applies, and capped economies get max(0, cap - MFN)
+MPF = 0.3464% of customs value, clamped to the fiscal-year floor and ceiling on a formal entry; flat $2.77 on an automated informal entry
+HMF = 0.125% of customs value when the cargo arrives by sea
+landed cost = customs value + freight + insurance + all duties + MPF + HMF + brokerage + other fees
+landed cost per unit = landed cost / units
+break-even retail price = landed cost per unit
+margin = (retail x units - landed cost) / (retail x units)
+
+## Limits
+
+Estimates only. Classification, valuation and admissibility are determined by CBP on entry. AD/CVD,
+partner-agency fees, exams, bonds and demurrage are excluded. Freight rates are inputs, not quotes.

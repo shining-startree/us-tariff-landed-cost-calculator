@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Air vs Ocean Freight Break-Even Calculator — Tariff Desk</title>
+<meta name="description" content="Compare air and ocean freight per unit, including the carrying cost of the days you wait, and find the value per kilogram where the two break even.">
+<link rel="canonical" href="https://shining-startree.github.io/us-tariff-landed-cost-calculator/air-vs-ocean/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#F6F1E6">
+<meta name="author" content="Tariff Desk">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tariff Desk">
+<meta property="og:title" content="Air vs ocean break-even, per unit">
+<meta property="og:description" content="Cost per unit for each mode plus carrying cost, and the value density where air wins.">
+<meta property="og:url" content="https://shining-startree.github.io/us-tariff-landed-cost-calculator/air-vs-ocean/">
+<meta property="og:image" content="https://shining-startree.github.io/us-tariff-landed-cost-calculator/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tariff Desk — US import tariff and landed cost calculator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Air vs ocean break-even, per unit">
+<meta name="twitter:description" content="Cost per unit for each mode plus carrying cost, and the value density where air wins.">
+<meta name="twitter:image" content="https://shining-startree.github.io/us-tariff-landed-cost-calculator/og-image.png">
+
+<link rel="icon" href="/us-tariff-landed-cost-calculator/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/us-tariff-landed-cost-calculator/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/us-tariff-landed-cost-calculator/apple-touch-icon.png" sizes="180x180">
+<link rel="stylesheet" href="/us-tariff-landed-cost-calculator/styles.css?v=1">
+<link rel="stylesheet" href="/us-tariff-landed-cost-calculator/tariff.css?v=1">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="/us-tariff-landed-cost-calculator/">
+      <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+        <rect x="1" y="1" width="42" height="42" rx="9" fill="#221C16"/>
+        <path d="M11 15h22v13H11z" fill="none" stroke="#F6F1E6" stroke-width="1.6"/>
+        <path d="M11 21h13M11 25h9" stroke="#B23327" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M15 28v5h14v-5" fill="none" stroke="#F6F1E6" stroke-width="1.6"/>
+        <path d="M32 9v5M29.5 11.5h5" stroke="#B23327" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-text">
+        <strong>Tariff Desk</strong>
+        <small>US duty &amp; landed cost</small>
+      </span>
+    </a>
+    <div class="header-actions">
+      <nav class="header-nav" aria-label="Main">
+        <a href="/us-tariff-landed-cost-calculator/">Calculator</a>
+        <a href="/us-tariff-landed-cost-calculator/air-vs-ocean/" class="is-current" aria-current="page">Air vs ocean</a>
+        <a href="/us-tariff-landed-cost-calculator/mpf-hmf/">MPF &amp; HMF</a>
+        <a href="/us-tariff-landed-cost-calculator/guides/">Guides</a>
+        <a href="/us-tariff-landed-cost-calculator/about.html">About</a>
+      </nav>
+      <span class="pill">Free · no signup</span>
+    </div>
+  </div>
+  <nav class="mobile-nav" aria-label="Main (compact)">
+    <div class="wrap">
+      <a href="/us-tariff-landed-cost-calculator/">Calculator</a>
+      <a href="/us-tariff-landed-cost-calculator/air-vs-ocean/">Air vs ocean</a>
+      <a href="/us-tariff-landed-cost-calculator/mpf-hmf/">MPF &amp; HMF</a>
+      <a href="/us-tariff-landed-cost-calculator/guides/">Guides</a>
+      <a href="/us-tariff-landed-cost-calculator/about.html">About</a>
+    </div>
+  </nav>
+</header>
+<main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <p class="crumbs"><a href="/us-tariff-landed-cost-calculator/">Calculator</a><span>/</span>Air vs ocean</p>
+    <h1>Air vs ocean, priced per unit</h1>
+    <p class="lede">Air freight costs more on the invoice and less in inventory. This breaks the decision into
+    cost per unit for each mode plus the carrying cost of the days you wait, and shows the value per kilogram
+    at which the two cross over.</p>
+  </div>
+</section>
+
+<section class="tool">
+  <div class="wrap">
+    <div class="tool-layout">
+      <form class="card calc-form" id="air-form" novalidate autocomplete="off">
+        <fieldset class="form-group">
+          <legend><span class="n">1</span> The product</legend>
+          <div class="grid-2">
+            <div class="field">
+              <label for="a-unit">Unit cost</label>
+              <div class="input-wrap has-prefix"><span class="prefix">$</span><input id="a-unit" type="number" min="0" step="0.01" value="45" inputmode="decimal"></div>
+            </div>
+            <div class="field">
+              <label for="a-kg">Weight per unit</label>
+              <div class="input-wrap"><input id="a-kg" type="number" min="0" step="0.01" value="1.2" inputmode="decimal"><span class="unit">kg</span></div>
+              <span class="field-hint">Chargeable weight, not net weight.</span>
+            </div>
+            <div class="field">
+              <label for="a-cbm">Units per cubic metre</label>
+              <div class="input-wrap"><input id="a-cbm" type="number" min="0.01" step="0.01" value="6" inputmode="decimal"><span class="unit">/m³</span></div>
+              <span class="field-hint">Cartons per CBM × units per carton.</span>
+            </div>
+            <div class="field">
+              <label for="a-qty">Units in the shipment</label>
+              <div class="input-wrap"><input id="a-qty" type="number" min="1" step="1" value="500" inputmode="numeric"><span class="unit">pcs</span></div>
+            </div>
+          </div>
+        </fieldset>
+        <fieldset class="form-group">
+          <legend><span class="n">2</span> The freight quotes</legend>
+          <div class="grid-2">
+            <div class="field">
+              <label for="a-ocean">Ocean, per CBM</label>
+              <div class="input-wrap has-prefix"><span class="prefix">$</span><input id="a-ocean" type="number" min="0" step="1" value="120" inputmode="decimal"></div>
+              <span class="field-hint">All-in LCL rate, origin to door.</span>
+            </div>
+            <div class="field">
+              <label for="a-air">Air, per kg</label>
+              <div class="input-wrap has-prefix"><span class="prefix">$</span><input id="a-air" type="number" min="0" step="0.01" value="5.5" inputmode="decimal"></div>
+              <span class="field-hint">Chargeable kg, including fuel and security.</span>
+            </div>
+            <div class="field">
+              <label for="a-days">Days saved by air</label>
+              <div class="input-wrap"><input id="a-days" type="number" min="0" step="1" value="30" inputmode="numeric"><span class="unit">days</span></div>
+              <span class="field-hint">Ocean door-to-door minus air door-to-door.</span>
+            </div>
+            <div class="field">
+              <label for="a-carry">Carrying cost per year</label>
+              <div class="input-wrap"><input id="a-carry" type="number" min="0" step="0.5" value="14" inputmode="decimal"><span class="unit">%</span></div>
+              <span class="field-hint">Capital, storage and obsolescence.</span>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+
+      <aside class="result" aria-label="Air versus ocean result">
+        <div class="result-inner">
+          <div class="result-head"><span class="label">Cheaper per unit</span><span class="stamp">Estimate</span></div>
+          <div class="landed-big" id="air-winner">—</div>
+          <div class="result-sub" id="air-sub"></div>
+          <div class="stack-legend" id="air-legend"></div>
+          <div class="lambda" id="air-bars"></div>
+          <div class="per100" id="air-cross">
+            <div class="hd">Where the two cross</div>
+            <p class="result-empty" id="air-cross-text"></p>
+          </div>
+          <ul class="notes" id="air-notes"></ul>
+          <p class="disclaimer">Freight rates move weekly and exclude duties; run the landed cost calculator for the duty side. Carrying cost is an assumption, not a rate.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap prose" style="max-width:78ch">
+    <h2>The rule of thumb, made arithmetic</h2>
+    <p>The old shortcut says: ship by air when the product is worth more than about $10 per kilogram. That number
+    comes from a 1990s ratio of air to ocean rates and it is wrong in both directions today. The honest version is
+    a break-even between two per-unit costs:</p>
+    <blockquote>Ocean per unit + (value × carrying rate × days saved ÷ 365) = Air per unit</blockquote>
+    <p>Everything on the left except the carrying cost is invoiceable. The carrying cost is the part sellers
+    forget: money tied up in goods on the water, warehouse space while you wait, and the markdowns when a
+    container arrives after the season. For fast-moving electronics or fashion it is easily 20–30% a year; for
+    hardware with a two-year shelf life it may be 8%.</p>
+    <h3>What usually decides it</h3>
+    <ul>
+      <li><strong>Value density.</strong> Above roughly $80–120 of goods per chargeable kilogram, air wins on the total cost of ownership more often than not.</li>
+      <li><strong>Season and cash.</strong> A 30-day difference at 14% carrying cost is 1.15% of the goods value — small until your margin is 8%.</li>
+      <li><strong>Duty is per dollar, not per kilogram.</strong> Moving to air does not change the duty stack; it only changes freight and the HMF line (air pays none).</li>
+      <li><strong>Replenishment cadence.</strong> Two air shipments a month can replace one ocean cycle and cut safety stock, which is a balance-sheet win the freight quote never shows.</li>
+    </ul>
+  </div>
+</section>
+
+<script src="/us-tariff-landed-cost-calculator/air.js?v=1" defer></script>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/us-tariff-landed-cost-calculator/" style="margin-bottom:12px">
+          <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+            <rect x="1" y="1" width="42" height="42" rx="9" fill="#221C16"/>
+            <path d="M11 15h22v13H11z" fill="none" stroke="#F6F1E6" stroke-width="1.6"/>
+            <path d="M11 21h13M11 25h9" stroke="#B23327" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M15 28v5h14v-5" fill="none" stroke="#F6F1E6" stroke-width="1.6"/>
+          </svg>
+          <span class="brand-text"><strong>Tariff Desk</strong><small>US duty &amp; landed cost</small></span>
+        </a>
+        <p>Landed cost, duty stack and margin for importers who buy by the unit. Free, no account, nothing about your shipment leaves the browser.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="/us-tariff-landed-cost-calculator/">Landed cost calculator</a></li>
+          <li><a href="/us-tariff-landed-cost-calculator/air-vs-ocean/">Air vs ocean break-even</a></li>
+          <li><a href="/us-tariff-landed-cost-calculator/mpf-hmf/">MPF &amp; HMF calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Guides</h4>
+        <ul>
+          <li><a href="/us-tariff-landed-cost-calculator/guides/2026-duty-stack.html">The 2026 duty stack</a></li>
+          <li><a href="/us-tariff-landed-cost-calculator/guides/de-minimis-2026.html">De minimis is gone</a></li>
+          <li><a href="/us-tariff-landed-cost-calculator/guides/mpf-hmf-explained.html">MPF &amp; HMF explained</a></li>
+          <li><a href="/us-tariff-landed-cost-calculator/guides/section-301-lists.html">Which 301 list?</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="/us-tariff-landed-cost-calculator/about.html">About &amp; sources</a></li>
+          <li><a href="/us-tariff-landed-cost-calculator/contact.html">Contact</a></li>
+          <li><a href="/us-tariff-landed-cost-calculator/privacy.html">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Rates checked 2026-12-10 against HTSUS 2026 Revision 23, USTR notices and CBP user-fee notices. Estimates only — not legal, classification or brokerage advice. Tariff Desk is not affiliated with CBP, USTR or USITC.</p>
+      <p>© <span id="yr">2026</span> Tariff Desk</p>
+    </div>
+  </div>
+</footer>
+<script src="/us-tariff-landed-cost-calculator/site.js?v=1" defer></script>
+
+</body>
+</html>
