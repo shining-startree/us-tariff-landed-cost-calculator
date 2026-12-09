@@ -787,7 +787,7 @@ CONTACT_BODY = f"""<section class="page-head">
 
 <section class="section" style="padding-top:14px">
   <div class="wrap prose" style="max-width:74ch">
-    <p>Email <a href="mailto:starlightseolab@gmail.com">starlightseolab@gmail.com</a>.
+    <p>Email <a href="mailto:dovmfvkdl574@gmail.com">dovmfvkdl574@gmail.com</a>.
     Corrections to a rate are handled first: include the HTS line, the country of origin and the source you are
     reading, and the page is updated with the date.</p>
     <h2>What I can help with</h2>
