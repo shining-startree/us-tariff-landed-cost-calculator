@@ -179,7 +179,8 @@
       { k: 'b-s301', label: '301', v: r.per100.s301 },
       { k: 'b-s232', label: '232', v: r.per100.s232 },
       { k: 'b-fl', label: 'FL', v: r.per100.fl },
-      { k: 'b-fee', label: 'fees', v: r.per100.fees + r.per100.brokerage }
+      { k: 'b-fee', label: 'fees', v: r.per100.fees },
+      { k: 'b-brk', label: 'broker', v: r.per100.brokerage }
     ].filter(function (s) { return s.v > 0.05; });
     $('per100-bar').innerHTML = segs.map(function (s) {
       return '<span class="' + s.k + '" style="flex-grow:' + s.v + ';flex-basis:0">' +

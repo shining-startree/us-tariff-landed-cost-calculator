@@ -255,7 +255,7 @@ def index_body():
           <div class="per100" id="per100">
             <div class="hd">Where every $100 of goods goes</div>
             <div class="per100-bar" id="per100-bar"></div>
-            <div class="per100-foot"><span>Duty &amp; fees</span><b id="per100-total">—</b></div>
+            <div class="per100-foot"><span>Duty, fees &amp; brokerage</span><b id="per100-total">—</b></div>
           </div>
 
           <div class="margin-block">
