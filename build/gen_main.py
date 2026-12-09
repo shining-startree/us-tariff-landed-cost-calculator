@@ -306,7 +306,7 @@ def index_body():
   <div class="wrap">
     <div class="section-head">
       <span class="num">02 — how the number is built</span>
-      <h2>Four lines a broker reads, and one they don't</h2>
+      <h2>Three lines decide the number</h2>
       <p>Duty is charged on the customs value of the goods — what you paid the factory — not on freight, and not
       on your retail price. That single fact is where most spreadsheets go wrong.</p>
     </div>
