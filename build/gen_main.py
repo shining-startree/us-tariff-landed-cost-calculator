@@ -258,6 +258,20 @@ def index_body():
             <div class="per100-foot"><span>Duty, fees &amp; brokerage</span><b id="per100-total">—</b></div>
           </div>
 
+          <div class="compare" id="compare">
+            <div class="compare-cell">
+              <span class="k">MFN only</span>
+              <b id="cmp-base">—</b>
+              <small>if no trade-remedy duty applied</small>
+            </div>
+            <div class="compare-arrow" aria-hidden="true">→</div>
+            <div class="compare-cell is-now">
+              <span class="k">Your entry</span>
+              <b id="cmp-now">—</b>
+              <small id="cmp-delta">—</small>
+            </div>
+          </div>
+
           <div class="margin-block">
             <div class="hd"><span>Retail price / unit</span><b id="retail-out">$24.00</b></div>
             <div class="margin-row">

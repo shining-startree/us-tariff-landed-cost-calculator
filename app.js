@@ -188,6 +188,16 @@
     }).join('');
     $('per100-total').textContent = money(extra) + ' per $100';
 
+    // before / after
+    $('cmp-base').textContent = money(r.mfnOnly.perUnit);
+    $('cmp-now').textContent = money(r.perUnit);
+    if (r.added.perUnit > 0.004) {
+      $('cmp-delta').textContent = '+' + money(r.added.perUnit) + '/unit · +' +
+        ((r.added.perUnit / (r.mfnOnly.perUnit || 1)) * 100).toFixed(0) + '%';
+    } else {
+      $('cmp-delta').textContent = 'no trade-remedy duty on this entry';
+    }
+
     // margin verdict
     var m = r.margin;
     var verdict = $('margin-verdict');
