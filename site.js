@@ -2,6 +2,12 @@
 (function () {
   'use strict';
 
+  // Kept so a quick console check can prove nothing threw on this page.
+  window.__errors = [];
+  window.addEventListener('error', function (e) {
+    window.__errors.push((e.message || 'error') + ' @ ' + (e.filename || '') + ':' + (e.lineno || 0));
+  });
+
   var header = document.querySelector('.site-header');
   var onScroll = function () {
     if (!header) return;
