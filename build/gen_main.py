@@ -836,6 +836,8 @@ def build(write):
         index_body(), "", "", INDEX_JSONLD,
         og_title="US import tariff & landed cost calculator",
         og_desc="Stack MFN, Section 301, 232 and CBP fees. Get landed cost per unit, margin and the retail price you need.",
+        extra_head='<script src="%s?v=%s" defer></script>' % (link('core.js'), JS_VERSION),
+        extra_scripts='<script src="%s?v=%s" defer></script>' % (link('app.js'), JS_VERSION),
     ))
     write("air-vs-ocean/index.html", page(
         "Air vs Ocean Freight Break-Even Calculator — Tariff Desk",
@@ -843,6 +845,7 @@ def build(write):
         AIR_BODY.replace("__ROOT__", link()).replace("__V__", JS_VERSION), "air-vs-ocean/", "air-vs-ocean/",
         og_title="Air vs ocean break-even, per unit",
         og_desc="Cost per unit for each mode plus carrying cost, and the value density where air wins.",
+        extra_head='<script src="%s?v=%s" defer></script>' % (link('core.js'), JS_VERSION),
     ))
     write("mpf-hmf/index.html", page(
         "MPF & HMF Calculator (FY2027 limits) — Tariff Desk",
@@ -850,6 +853,7 @@ def build(write):
         MPF_BODY.replace("__ROOT__", link()).replace("__V__", JS_VERSION), "mpf-hmf/", "mpf-hmf/",
         og_title="MPF & HMF calculator — FY2027 limits",
         og_desc="0.3464% with a $34.58 floor and $670.86 ceiling, HMF on ocean cargo, informal entry at $2.77.",
+        extra_head='<script src="%s?v=%s" defer></script>' % (link('core.js'), JS_VERSION),
     ))
     write("about.html", page(
         "About & sources — Tariff Desk",
