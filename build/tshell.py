@@ -4,11 +4,12 @@ Every page is generated from these helpers so the head, the navigation,
 the footer and the structured data cannot drift apart between pages.
 """
 import html
+import re
 
 BASE = "https://shining-startree.github.io/us-tariff-landed-cost-calculator"
 NAME = "Tariff Desk"
 DATA_DATE = "2026-12-10"
-CSS_VERSION = "5"
+CSS_VERSION = "6"
 JS_VERSION = "5"
 
 NAV = [
@@ -160,6 +161,9 @@ def head(title, description, path="", jsonld="", og_title=None, og_desc=None, ex
 
 
 def page(title, description, body, path="", current="", jsonld="", og_title=None, og_desc=None, extra_head="", extra_scripts=""):
+    # Wide tables scroll inside their own box instead of pushing the page sideways.
+    body = re.sub(r"(?<!<div class=\"table-scroll\">)<table>(.*?)</table>",
+                  r'<div class="table-scroll"><table>\1</table></div>', body, flags=re.S)
     return (
         head(title, description, path, jsonld, og_title, og_desc, extra_head)
         + "\n"

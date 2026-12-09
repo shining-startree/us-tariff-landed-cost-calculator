@@ -423,6 +423,11 @@ input[type="range"]::-moz-range-thumb {
   .brand-text small { display: none; }
   .hero h1 { max-width: none; }
 }
+@media (max-width: 640px) {
+  .prose table { font-size: 0.82rem; }
+  .prose td.n, .prose th.n { white-space: normal; }
+  .prose th, .prose td { padding: 7px 8px; }
+}
 @media (max-width: 520px) {
   .footer-grid { grid-template-columns: 1fr; }
   .btn { padding: 10px 15px; }
