@@ -620,7 +620,7 @@ MPF_BODY = """<section class="page-head">
 
       <aside class="result" aria-label="Fee result">
         <div class="result-inner">
-          <div class="result-head"><span class="label">Fees on this entry</span><span class="stamp">FY2027</span></div>
+          <div class="result-head"><span class="label">Fees on this entry</span><span class="stamp" id="fee-stamp">FY2027</span></div>
           <div class="landed-big" id="fee-total"><span class="cur">$</span>—</div>
           <div class="result-sub" id="fee-sub"></div>
           <div class="stack-legend" id="fee-legend"></div>

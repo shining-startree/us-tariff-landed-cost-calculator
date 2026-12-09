@@ -17,6 +17,7 @@
     var mpf = entry === 'formal' ? TD.mpfFor(value, state.year) : { amount: y.informal, bound: 'informal', year: y };
     var hmf = state.mode === 'ocean' ? value * TD.FEES.hmfRate : 0;
     var total = mpf.amount + hmf;
+    if ($('fee-stamp')) $('fee-stamp').textContent = y.fiscalYear;
 
     $('fee-total').innerHTML = '<span class="cur">$</span>' + total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     $('fee-sub').innerHTML =
