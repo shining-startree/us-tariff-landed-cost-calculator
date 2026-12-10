@@ -140,6 +140,14 @@ The loudest object on the page, and it earns it:
 origin, mode, entry type, every line with its heading, the per-unit figure, the margin and the
 disclaimer.
 
+### Next-step block (`.next-step`)
+The first thing under the calculator, after the form and the result panel. One red-accent-left
+block on paper: a mono pill, one bold sentence that says what the number is not (the duty is
+charged on the goods value, not on freight), then the two free tools that answer the rest —
+freight class and whether the product page is quotable. Buttons are primary + ghost, the fine
+print repeats the "not a ruling" caveat, and `.ns-lab` carries the secondary links. No price, no
+badge, no urgency.
+
 ### 404
 A stamp mascot drawn in line art, a gradient "404", six direct links, `noindex,follow`.
 

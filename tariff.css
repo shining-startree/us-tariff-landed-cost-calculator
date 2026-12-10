@@ -358,3 +358,42 @@
   #print-sheet tr.total td { font-weight: 700; border-top: 1pt solid #000; border-bottom: 1.5pt double #000; }
   #print-sheet .ps-note { font-size: 8pt; color: #333; border-top: 0.5pt solid #999; padding-top: 3mm; }
 }
+
+/* ============================================================
+   Result → next step
+   Sits directly under the calculator (form + result panel) on
+   ledger paper. Says what the number does not cover, then the
+   two free tools that do. Additive: tokens unchanged.
+   ============================================================ */
+.next-step {
+  display: flex; flex-direction: column; gap: 10px;
+  margin-top: clamp(16px, 2.4vw, 24px); padding: 16px 18px;
+  border: 1px solid var(--color-accent-line);
+  border-left-width: 3px;
+  border-radius: var(--rad-lg);
+  background: linear-gradient(120deg, var(--color-accent-soft), var(--color-surface) 58%);
+}
+.next-step p { margin: 0; max-width: 88ch; font-size: var(--type-sm); line-height: 1.6; color: var(--color-text-secondary); }
+.next-step p strong { color: var(--color-text); font-weight: 650; }
+.next-step .ns-count {
+  display: inline-block; margin-right: 8px; padding: 2px 8px;
+  border-radius: var(--rad-pill); background: var(--color-accent); color: var(--color-on-accent);
+  font-family: var(--font-mono); font-size: 0.64rem; font-weight: 700;
+  letter-spacing: var(--tracking-caps); text-transform: uppercase; vertical-align: 1px;
+}
+.next-step .ns-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.next-step .ns-fine { font-size: var(--type-xs); color: var(--color-text-muted); }
+.next-step .ns-lab {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px;
+  border-top: 1px solid var(--color-rule); padding-top: 10px;
+  font-size: var(--type-xs); color: var(--color-text-muted);
+}
+.next-step .ns-lab a { color: var(--color-text-secondary); text-decoration: none; border-bottom: 1px dotted var(--color-border-strong); }
+.next-step .ns-lab a:hover { color: var(--color-accent); border-bottom-color: var(--color-accent); }
+.next-step .ns-lab-label {
+  font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: var(--tracking-caps);
+  text-transform: uppercase; color: var(--color-accent);
+}
+@media (max-width: 620px) {
+  .next-step .btn { width: 100%; justify-content: center; }
+}
