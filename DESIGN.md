@@ -1,6 +1,6 @@
 # DESIGN.md — Tariff Desk
 
-The design system behind [Tariff Desk](https://shining-startree.github.io/us-tariff-landed-cost-calculator/),
+The design system behind [Tariff Desk](https://tariff.starlightweblab.com/),
 a landed-cost calculator for importers who buy by the unit.
 
 **Tone.** A customs desk, not a SaaS dashboard. Ledger paper, ink, a stamp. The number is the product:

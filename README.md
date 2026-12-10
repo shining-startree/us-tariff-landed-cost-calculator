@@ -4,7 +4,7 @@ A free, static calculator for US importers: MFN duty plus Section 301 China list
 rates, the Section 301 forced-labor duty, Section 232, MPF, HMF and brokerage, expressed as a landed
 cost per unit and a break-even retail price.
 
-Live: https://shining-startree.github.io/us-tariff-landed-cost-calculator/
+Live: https://tariff.starlightweblab.com/
 
 ## Structure
 

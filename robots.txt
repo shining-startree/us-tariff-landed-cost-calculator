@@ -18,4 +18,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://shining-startree.github.io/us-tariff-landed-cost-calculator/sitemap.xml
+Sitemap: https://tariff.starlightweblab.com/sitemap.xml

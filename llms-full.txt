@@ -10,16 +10,16 @@ a given margin. All arithmetic runs in the browser.
 
 ## Tools
 
-- [https://shining-startree.github.io/us-tariff-landed-cost-calculator/](https://shining-startree.github.io/us-tariff-landed-cost-calculator/): landed cost calculator, per unit, with the full 2026 duty stack and a margin simulator.
-- [https://shining-startree.github.io/us-tariff-landed-cost-calculator/air-vs-ocean/](https://shining-startree.github.io/us-tariff-landed-cost-calculator/air-vs-ocean/): air versus ocean break-even per unit, including carrying cost.
-- [https://shining-startree.github.io/us-tariff-landed-cost-calculator/mpf-hmf/](https://shining-startree.github.io/us-tariff-landed-cost-calculator/mpf-hmf/): MPF and HMF with the FY2026 and FY2027 limits and a fee curve.
+- [https://tariff.starlightweblab.com/](https://tariff.starlightweblab.com/): landed cost calculator, per unit, with the full 2026 duty stack and a margin simulator.
+- [https://tariff.starlightweblab.com/air-vs-ocean/](https://tariff.starlightweblab.com/air-vs-ocean/): air versus ocean break-even per unit, including carrying cost.
+- [https://tariff.starlightweblab.com/mpf-hmf/](https://tariff.starlightweblab.com/mpf-hmf/): MPF and HMF with the FY2026 and FY2027 limits and a fee curve.
 
 ## Guides
 
-- [https://shining-startree.github.io/us-tariff-landed-cost-calculator/guides/2026-duty-stack.html](https://shining-startree.github.io/us-tariff-landed-cost-calculator/guides/2026-duty-stack.html): how MFN, 301, 232 and the forced-labor duty stack or replace each other.
-- [https://shining-startree.github.io/us-tariff-landed-cost-calculator/guides/de-minimis-2026.html](https://shining-startree.github.io/us-tariff-landed-cost-calculator/guides/de-minimis-2026.html): the end of the $800 exemption on 24 June 2026 and what replaced it.
-- [https://shining-startree.github.io/us-tariff-landed-cost-calculator/guides/mpf-hmf-explained.html](https://shining-startree.github.io/us-tariff-landed-cost-calculator/guides/mpf-hmf-explained.html): 0.3464% with a floor and a ceiling, and the 0.125% that only applies at sea.
-- [https://shining-startree.github.io/us-tariff-landed-cost-calculator/guides/section-301-lists.html](https://shining-startree.github.io/us-tariff-landed-cost-calculator/guides/section-301-lists.html): finding an 8-digit subheading in the USITC China Tariffs list.
+- [https://tariff.starlightweblab.com/guides/2026-duty-stack.html](https://tariff.starlightweblab.com/guides/2026-duty-stack.html): how MFN, 301, 232 and the forced-labor duty stack or replace each other.
+- [https://tariff.starlightweblab.com/guides/de-minimis-2026.html](https://tariff.starlightweblab.com/guides/de-minimis-2026.html): the end of the $800 exemption on 24 June 2026 and what replaced it.
+- [https://tariff.starlightweblab.com/guides/mpf-hmf-explained.html](https://tariff.starlightweblab.com/guides/mpf-hmf-explained.html): 0.3464% with a floor and a ceiling, and the 0.125% that only applies at sea.
+- [https://tariff.starlightweblab.com/guides/section-301-lists.html](https://tariff.starlightweblab.com/guides/section-301-lists.html): finding an 8-digit subheading in the USITC China Tariffs list.
 
 ## Rates in force (checked 2026-12-10)
 
@@ -33,8 +33,8 @@ a given margin. All arithmetic runs in the browser.
 
 ## About
 
-- [https://shining-startree.github.io/us-tariff-landed-cost-calculator/about.html](https://shining-startree.github.io/us-tariff-landed-cost-calculator/about.html): sources for every rate, and what the site does not do.
-- [https://shining-startree.github.io/us-tariff-landed-cost-calculator/contact.html](https://shining-startree.github.io/us-tariff-landed-cost-calculator/contact.html): rate corrections.
+- [https://tariff.starlightweblab.com/about.html](https://tariff.starlightweblab.com/about.html): sources for every rate, and what the site does not do.
+- [https://tariff.starlightweblab.com/contact.html](https://tariff.starlightweblab.com/contact.html): rate corrections.
 - Publisher: Tariff Desk, an independent free-tools project.
 
 ## How each line is calculated
