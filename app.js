@@ -6,7 +6,7 @@
   if (!window.TD) return;
 
   var $ = function (id) { return document.getElementById(id); };
-  var state = { mode: 'ocean', entry: 'auto', preset: null };
+  var state = { mode: 'ocean', entry: 'auto', preset: null, hts: null };
 
   var COLORS = {
     goods: '#8B7D6B',
@@ -252,6 +252,107 @@
     return r;
   }
 
+  /* ---------- HTSUS search ------------------------------------------ */
+  /* Loaded lazily: the 4 MB index is only fetched the first time someone
+     searches, so the calculator still paints instantly. */
+  var HTS = { loaded: false, loading: null, last: [] };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+
+  function htsHint(text) {
+    var el = $('hts-hint');
+    if (el) el.textContent = text;
+  }
+
+  function ensureHtsIndex() {
+    if (HTS.loaded) return Promise.resolve();
+    if (HTS.loading) return HTS.loading;
+    htsHint('loading the schedule…');
+    HTS.loading = TD.hts.load().then(function () {
+      HTS.loaded = true;
+      var m = TD.hts.meta();
+      htsHint(
+        m.count.toLocaleString('en-US') + ' lines \u00b7 ' + m.revision + ' \u00b7 index built ' + m.dataDate +
+        ' by GitHub Actions \u00b7 nothing you type leaves this page'
+      );
+      if ($('hts-stamp')) $('hts-stamp').textContent = m.revision;
+    }).catch(function () {
+      HTS.loading = null;
+      htsHint('The HTS index could not be loaded. Reload the page, or search the code on hts.usitc.gov.');
+    });
+    return HTS.loading;
+  }
+
+  function renderHtsResults(rows, query) {
+    var ul = $('hts-results');
+    if (!ul) return;
+    HTS.last = rows;
+    if (!rows.length) {
+      ul.innerHTML = '<li class="hts-empty">No line matched <b>' + esc(query) +
+        '</b>. Try a plainer word ("speaker", "cotton", "steel") or a code prefix such as 8518.</li>';
+      return;
+    }
+    ul.innerHTML = rows.map(function (r) {
+      var parsed = TD.hts.parseRate(r.general);
+      var cls = parsed.pct === 0 ? 'is-free' : parsed.pct === null ? 'is-specific' : '';
+      return '<li class="hts-result">' +
+        '<div>' +
+          '<span class="hts-code">' + esc(r.code) + '</span>' +
+          '<span class="hts-rate ' + cls + '">' + esc(r.general || 'no general rate') + '</span>' +
+          '<p class="hts-path">' + esc(r.path) + '</p>' +
+          '<p class="hts-more">Special: ' + esc(r.special || '—') + ' \u00b7 Other: ' + esc(r.other || '—') +
+            (r.units ? ' \u00b7 Unit: ' + esc(r.units) : '') + '</p>' +
+        '</div>' +
+        '<button type="button" class="btn btn-ghost btn-sm hts-use" data-code="' + esc(r.code) + '">Use this line</button>' +
+        '</li>';
+    }).join('');
+  }
+
+  function runHtsSearch() {
+    var q = ($('hts-q').value || '').trim();
+    if (!q) {
+      $('hts-results').innerHTML = '';
+      return;
+    }
+    ensureHtsIndex().then(function () {
+      if (!HTS.loaded) return;
+      renderHtsResults(TD.hts.search(q, { limit: 24, includeCh99: $('hts-ch99').checked }), q);
+    });
+  }
+
+  function useHts(code) {
+    var row = null;
+    for (var i = 0; i < HTS.last.length; i++) if (HTS.last[i].code === code) row = HTS.last[i];
+    if (!row) return;
+    var parsed = TD.hts.parseRate(row.general);
+    state.hts = { code: row.code, path: row.path, general: row.general, pct: parsed.pct, kind: parsed.kind };
+    state.preset = null;
+    document.querySelectorAll('#presets .preset').forEach(function (b) {
+      b.setAttribute('aria-pressed', 'false');
+    });
+    if (parsed.pct !== null) {
+      $('mfn').value = String(parsed.pct);
+      $('mfn-range').value = String(Math.min(parsed.pct, +$('mfn-range').max));
+    }
+    $('preset-meta').innerHTML = '<span>HTS <code>' + esc(row.code) + '</code></span>' +
+      '<span>General rate <b>' + esc(row.general || '—') + '</b></span>' +
+      '<span>read from the USITC schedule</span>';
+    var note = $('preset-hts');
+    note.hidden = false;
+    note.innerHTML = '<b>' + esc(row.path) + '</b><br>' +
+      (parsed.pct === null
+        ? 'This line is not a plain percentage (' + esc(row.general) +
+          ') — a specific or compound duty needs the weight or quantity, so the MFN field was left alone. Enter the ad valorem equivalent your broker uses.'
+        : 'The ' + esc(row.general) + ' general rate is now in the MFN field.') +
+      ' Section 301 and Section 232 are separate headings: pick them below.';
+    render();
+    $('status').textContent = 'HTS ' + row.code + ' loaded into the calculator.';
+  }
+
   /* ---------- print sheet ------------------------------------------ */
   function rateText(l, entry) {
     if (l.key === 'broker') return '—';
@@ -270,9 +371,10 @@
     var d = new Date();
     var today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     var preset = state.preset ? TD.presetById(state.preset) : null;
+    var htsTag = preset ? preset.name + ' (' + preset.hts + ') · ' : state.hts ? 'HTS ' + state.hts.code + ' · ' : '';
     $('print-sheet').innerHTML =
       '<h1>Landed cost worksheet</h1>' +
-      '<p class="ps-meta">' + today + ' · ' + (preset ? preset.name + ' (' + preset.hts + ') · ' : '') +
+      '<p class="ps-meta">' + today + ' · ' + htsTag +
       r.origin.name + ' → US · ' + r.mode.label.toLowerCase() +
       ' · ' + r.entry + ' entry · Tariff Desk estimate (rates checked ' + TD.DATA_DATE + ')</p>' +
       '<table><tbody>' +
@@ -303,6 +405,8 @@
     var p = TD.presetById(id);
     if (!p) return;
     state.preset = id;
+    state.hts = { code: p.hts, path: p.name, general: p.mfn === 0 ? 'Free' : p.mfn + '%', pct: p.mfn, kind: 'advalorem' };
+    if ($('preset-hts')) $('preset-hts').hidden = true;
     $('unit-cost').value = p.unit;
     $('mfn').value = p.mfn;
     $('mfn-range').value = String(Math.min(p.mfn, 40));
@@ -332,6 +436,7 @@
     p.set('r', i.mfn); p.set('l', i.s301); p.set('k', i.s232); p.set('p', i.retail);
     if (i.s301 === 'custom') p.set('lc', i.s301Custom);
     if (i.s232 === 'custom') p.set('kc', i.s232Custom);
+    if (state.hts && state.hts.code) p.set('h', state.hts.code);
     return p.toString();
   }
 
@@ -347,6 +452,13 @@
     if (p.has('e')) { state.entry = p.get('e'); setSeg('entry', state.entry); }
     if (p.has('l') && $('s301')) $('s301').value = p.get('l');
     if (p.has('k') && $('s232')) $('s232').value = p.get('k');
+    if (p.has('h')) {
+      state.hts = { code: p.get('h'), path: '', general: '', pct: null, kind: 'link' };
+      if ($('preset-hts')) {
+        $('preset-hts').hidden = false;
+        $('preset-hts').innerHTML = 'HTS <b>' + esc(p.get('h')) + '</b> came with this link. Search the schedule above to load its General rate.';
+      }
+    }
     syncConditionals();
     return true;
   }
@@ -394,6 +506,9 @@
         b.setAttribute('aria-pressed', b.dataset.preset === 'tee' ? 'true' : 'false');
       });
       $('preset-meta').innerHTML = '<span>Cotton T-shirt · HTS <code>6109.10.00</code> · MFN <b>16.5%</b> · 301 List 4A <b>7.5%</b> + forced labour <b>12.5%</b></span>';
+      state.preset = 'tee';
+      state.hts = { code: '6109.10.00', path: 'Cotton T-shirt', general: '16.5%', pct: 16.5, kind: 'advalorem' };
+      if ($('preset-hts')) $('preset-hts').hidden = true;
       $('mfn').value = 16.5; $('mfn-range').value = '16.5';
       render();
       $('status').textContent = 'Example loaded: 500 cotton T-shirts from China by ocean.';
@@ -405,6 +520,9 @@
       $('mfn-range').value = '16.5'; $('origin').value = 'CN'; $('s301').value = 'l4a'; $('s232').value = 'none';
       state.mode = 'ocean'; state.entry = 'auto'; setSeg('mode', 'ocean'); setSeg('entry', 'auto');
       $('preset-meta').textContent = 'Pick a product to fill in its HTS line, MFN rate and Section 301 category — or set every field yourself below.';
+      state.preset = null;
+      state.hts = null;
+      if ($('preset-hts')) { $('preset-hts').hidden = true; $('preset-hts').innerHTML = ''; }
       document.querySelectorAll('#presets .preset').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
       syncConditionals();
       render();
@@ -429,6 +547,24 @@
     });
 
     $('print-btn').addEventListener('click', function () { window.print(); });
+
+    var htsForm = $('hts-form');
+    if (htsForm) {
+      htsForm.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        runHtsSearch();
+      });
+      $('hts-q').addEventListener('focus', function () {
+        ensureHtsIndex();
+      }, { once: false });
+      $('hts-ch99').addEventListener('change', function () {
+        if (($('hts-q').value || '').trim()) runHtsSearch();
+      });
+      $('hts-results').addEventListener('click', function (ev) {
+        var btn = ev.target.closest('.hts-use');
+        if (btn) useHts(btn.dataset.code);
+      });
+    }
 
     function copy(text, ok) {
       var done = function () { $('status').textContent = ok; };

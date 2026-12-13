@@ -28,8 +28,8 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
-<link rel="stylesheet" href="/styles.css?v=9">
-<link rel="stylesheet" href="/tariff.css?v=9">
+<link rel="stylesheet" href="/styles.css?v=10">
+<link rel="stylesheet" href="/tariff.css?v=10">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -53,7 +53,7 @@
     "Stacked duty chart, cost per $100 of goods, printable one-page summary",
     "15 product presets with verified HTSUS rates; no account and no upload"
   ],
-  "publisher": { "@type": "Organization", "name": "Tariff Desk", "url": "https://tariff.starlightweblab.com/about.html" }
+  "publisher": { "@type": "Organization", "name": "Starlight Web Lab", "url": "https://starlightweblab.com/" }
 }
 </script>
 <script type="application/ld+json">
@@ -113,7 +113,8 @@
   ]
 }
 </script>
-<script src="/core.js?v=8" defer></script></head>
+<script src="/core.js?v=9" defer></script>
+<script src="/hts.js?v=1" defer></script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header" id="top">
@@ -128,7 +129,7 @@
       </svg>
       <span class="brand-text">
         <strong>Tariff Desk</strong>
-        <small>US duty &amp; landed cost</small>
+        <small>by Starlight Web Lab</small>
       </span>
     </a>
     <div class="header-actions">
@@ -136,6 +137,7 @@
         <a href="/" class="is-current" aria-current="page">Calculator</a>
         <a href="/air-vs-ocean/">Air vs ocean</a>
         <a href="/mpf-hmf/">MPF &amp; HMF</a>
+        <a href="/shipment/">Whole shipment</a>
         <a href="/guides/">Guides</a>
         <a href="/about.html">About</a>
       </nav>
@@ -147,6 +149,7 @@
       <a href="/">Calculator</a>
       <a href="/air-vs-ocean/">Air vs ocean</a>
       <a href="/mpf-hmf/">MPF &amp; HMF</a>
+      <a href="/shipment/">Whole shipment</a>
       <a href="/guides/">Guides</a>
       <a href="/about.html">About</a>
     </div>
@@ -183,6 +186,25 @@
 
 <section class="tool" id="tool">
   <div class="wrap">
+    <div class="card hts-card" id="hts-card">
+      <div class="hts-head">
+        <div>
+          <h2>Find your HTS line</h2>
+          <p class="hts-sub">Search every 8- and 10-digit line of the US tariff schedule, then load its duty rate straight into the calculator.</p>
+        </div>
+        <span class="hts-stamp" id="hts-stamp">USITC HTSUS</span>
+      </div>
+      <form class="hts-form" id="hts-form" role="search" autocomplete="off">
+        <input id="hts-q" type="search" name="q" placeholder="bluetooth speaker · 8518.22 · yoga mat · cotton t-shirt" aria-label="Search the HTSUS by product or HTS code" enterkeyhint="search">
+        <button class="btn btn-primary" type="submit">Search</button>
+      </form>
+      <div class="hts-options">
+        <label class="check-inline"><input type="checkbox" id="hts-ch99"> include chapter 99 (Section 301 / 232 headings)</label>
+        <span class="hts-hint" id="hts-hint">26,821 lines, rebuilt every Monday by GitHub Actions from the USITC export.</span>
+      </div>
+      <ul class="hts-results" id="hts-results" aria-live="polite"></ul>
+    </div>
+
     <div class="card preset-card">
       <div class="preset-head">
         <h2>Start from a product</h2>
@@ -192,6 +214,7 @@
       <p class="preset-meta" id="preset-meta" aria-live="polite">
         Pick a product to fill in its HTS line, MFN rate and Section 301 category — or set every field yourself below.
       </p>
+      <p class="preset-meta preset-hts" id="preset-hts" hidden></p>
     </div>
 
     <div class="tool-layout">
@@ -553,7 +576,7 @@
             <path d="M11 21h13M11 25h9" stroke="#B23327" stroke-width="2.4" stroke-linecap="round"/>
             <path d="M15 28v5h14v-5" fill="none" stroke="#F6F1E6" stroke-width="1.6"/>
           </svg>
-          <span class="brand-text"><strong>Tariff Desk</strong><small>US duty &amp; landed cost</small></span>
+          <span class="brand-text"><strong>Tariff Desk</strong><small>by Starlight Web Lab</small></span>
         </a>
         <p>Landed cost, duty stack and margin for importers who buy by the unit. Free, no account, nothing about your shipment leaves the browser.</p>
       </div>
@@ -586,11 +609,11 @@
     </div>
     <div class="footer-bottom">
       <p>Rates checked 2026-12-10 against HTSUS 2026 Revision 23, USTR notices and CBP user-fee notices. Estimates only — not legal, classification or brokerage advice. Tariff Desk is not affiliated with CBP, USTR or USITC.</p>
-      <p>© <span id="yr">2026</span> Tariff Desk</p>
+      <p>© <span id="yr">2026</span> Tariff Desk · a Starlight Web Lab tool</p>
     </div>
   </div>
 </footer>
-<script src="/site.js?v=8" defer></script>
-<script src="/app.js?v=8" defer></script>
+<script src="/site.js?v=9" defer></script>
+<script src="/app.js?v=9" defer></script>
 </body>
 </html>

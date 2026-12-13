@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whole-shipment landed cost quote — several items, one entry | Tariff Desk</title>
+<meta name="description" content="Cost a whole purchase order, not one product: several HTS lines, each with its own duty stack, one MPF and HMF for the entry, freight and LTL accessorials — then print or download the quote as CSV. Free, in the browser.">
+<link rel="canonical" href="https://tariff.starlightweblab.com/shipment/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#F6F1E6">
+<meta name="author" content="Starlight Web Lab">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Starlight Web Lab">
+<meta property="og:title" content="Whole-shipment landed cost quote — several items, one entry">
+<meta property="og:description" content="Several HTS lines, one entry fee, freight and LTL accessorials: the landed cost of the whole purchase order, printed or as CSV.">
+<meta property="og:url" content="https://tariff.starlightweblab.com/shipment/">
+<meta property="og:image" content="https://tariff.starlightweblab.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Whole-shipment landed cost quote">
+<meta name="twitter:description" content="Several HTS lines, one MPF, freight and LTL accessorials. Print or CSV the quote.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="stylesheet" href="/styles.css?v=10">
+<link rel="stylesheet" href="/tariff.css?v=10">
+<link rel="stylesheet" href="/shipment/shipment.css?v=1">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+        <rect x="1" y="1" width="42" height="42" rx="9" fill="#221C16"/>
+        <path d="M11 15h22v13H11z" fill="none" stroke="#F6F1E6" stroke-width="1.6"/>
+        <path d="M11 21h13M11 25h9" stroke="#B23327" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M15 28v5h14v-5" fill="none" stroke="#F6F1E6" stroke-width="1.6"/>
+        <path d="M32 9v5M29.5 11.5h5" stroke="#B23327" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-text">
+        <strong>Tariff Desk</strong>
+        <small>by Starlight Web Lab</small>
+      </span>
+    </a>
+    <div class="header-actions">
+      <nav class="header-nav" aria-label="Main">
+        <a href="/">Calculator</a>
+        <a href="/air-vs-ocean/">Air vs ocean</a>
+        <a href="/mpf-hmf/">MPF &amp; HMF</a>
+        <a href="/shipment/" class="is-current" aria-current="page">Whole shipment</a>
+        <a href="/guides/">Guides</a>
+        <a href="/about.html">About</a>
+      </nav>
+      <span class="pill">Free · no signup</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">One purchase order · several HTS lines · one entry</p>
+    <h1>What the whole shipment costs, <em>not one unit.</em></h1>
+    <p class="lede">
+      A container rarely holds one product. Each HTS line pays its own duty stack, but the MPF is charged
+      once for the entry and the HMF once for the cargo — so costing the lines one by one overstates the
+      fees. This page adds them up the way the entry is filed, then hands you a printable quote and a CSV
+      you can send to the supplier.
+    </p>
+    <p class="lede" lang="ko">
+      한 번의 수입 신고에는 품목이 여러 개입니다. 품목마다 관세율은 다르지만 MPF는 신고 1건에 한 번,
+      HMF는 해상 화물에 한 번만 붙습니다. 이 화면은 그렇게 합산해 <b>총 수입원가</b>와 품목별 원가를
+      내고, 인쇄용 견적서와 CSV로 내려받게 합니다. 입력한 값은 브라우저 밖으로 나가지 않습니다.
+    </p>
+    <ul class="proof">
+      <li><b>1 entry fee</b><span>MPF at the FY2027 floor and cap, charged once</span></li>
+      <li><b>1 HMF</b><span>0.125% on ocean cargo, not per line</span></li>
+      <li><b>LTL class</b><span>density from the line weights, on the 13-band scale</span></li>
+      <li><b>0 uploads</b><span>CSV and the quote are built in this tab</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="tool">
+  <div class="wrap">
+
+    <div class="card ship-card">
+      <div class="ship-head">
+        <h2>1 · The shipment</h2>
+        <span class="ship-stamp" id="rate-stamp">rates checked</span>
+      </div>
+      <div class="ship-grid">
+        <div class="field">
+          <span class="field-label" id="mode-label">Mode of transport</span>
+          <div class="seg" role="group" aria-labelledby="mode-label" data-seg="mode">
+            <button type="button" data-mode="ocean" aria-pressed="true">Ocean</button>
+            <button type="button" data-mode="air" aria-pressed="false">Air</button>
+            <button type="button" data-mode="courier" aria-pressed="false">Courier</button>
+            <button type="button" data-mode="ltl" aria-pressed="false">LTL truck</button>
+          </div>
+          <span class="field-hint">Only ocean cargo pays the 0.125% Harbor Maintenance Fee.</span>
+        </div>
+        <div class="field">
+          <label for="ship-freight">Freight to the US</label>
+          <div class="input-wrap has-prefix"><span class="prefix">$</span><input id="ship-freight" type="number" min="0" step="10" value="1450" inputmode="decimal"></div>
+          <span class="field-hint" id="freight-hint">Whole shipment, all lines together.</span>
+        </div>
+        <div class="field">
+          <label for="ship-insurance">Cargo insurance</label>
+          <div class="input-wrap has-prefix"><span class="prefix">$</span><input id="ship-insurance" type="number" min="0" step="5" value="90" inputmode="decimal"></div>
+        </div>
+        <div class="field">
+          <label for="ship-broker">Brokerage</label>
+          <div class="input-wrap has-prefix"><span class="prefix">$</span><input id="ship-broker" type="number" min="0" step="5" value="175" inputmode="decimal"></div>
+          <span class="field-hint">Per entry.</span>
+        </div>
+        <div class="field">
+          <label for="ship-other">Bond, ISF &amp; other</label>
+          <div class="input-wrap has-prefix"><span class="prefix">$</span><input id="ship-other" type="number" min="0" step="5" value="45" inputmode="decimal"></div>
+        </div>
+        <div class="field" id="ltl-field" hidden>
+          <label for="ltl-accessorials">LTL accessorials</label>
+          <div class="input-wrap has-prefix"><span class="prefix">$</span><input id="ltl-accessorials" type="number" min="0" step="5" value="0" inputmode="decimal"></div>
+          <span class="field-hint">Liftgate, residential, inside delivery, appointment. Quoted separately by the carrier.</span>
+        </div>
+      </div>
+      <div class="seg-row">
+        <span class="field-label" id="entry-label">Entry type</span>
+        <div class="seg" role="group" aria-labelledby="entry-label" data-seg="entry">
+          <button type="button" data-entry="auto" aria-pressed="true">Auto</button>
+          <button type="button" data-entry="formal" aria-pressed="false">Formal</button>
+          <button type="button" data-entry="informal" aria-pressed="false">Informal</button>
+        </div>
+        <span class="field-hint">Auto uses informal entry at $2,500 or less of total value.</span>
+      </div>
+    </div>
+
+    <div class="card ship-card">
+      <div class="ship-head">
+        <h2>2 · The lines</h2>
+        <div class="ship-head-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="add-line">Add a line</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="example-lines">Load an example order</button>
+        </div>
+      </div>
+
+      <div class="hts-mini">
+        <form id="hts-mini-form" role="search" autocomplete="off">
+          <input id="hts-mini-q" type="search" placeholder="Search the HTSUS and fill the line you are on: bluetooth speaker, 6109.10" aria-label="Search the HTSUS for the active line">
+          <button class="btn btn-primary btn-sm" type="submit">Search</button>
+        </form>
+        <ul class="hts-results hts-results-mini" id="hts-mini-results" aria-live="polite"></ul>
+      </div>
+
+      <div class="lines" id="lines"></div>
+      <p class="ship-note" id="line-status" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="card result-card" id="result-card">
+      <div class="ship-head">
+        <h2>3 · The quote</h2>
+        <span class="ship-stamp">estimate</span>
+      </div>
+
+      <div class="totals" id="totals"></div>
+
+      <div class="table-wrap">
+        <table class="quote-table" id="quote-table">
+          <thead>
+            <tr>
+              <th scope="col">Line</th>
+              <th scope="col">HTS</th>
+              <th scope="col" class="n">Qty</th>
+              <th scope="col" class="n">Unit cost</th>
+              <th scope="col" class="n">Value</th>
+              <th scope="col" class="n">Duty</th>
+              <th scope="col" class="n">Landed / unit</th>
+            </tr>
+          </thead>
+          <tbody id="quote-body"></tbody>
+          <tfoot id="quote-foot"></tfoot>
+        </table>
+      </div>
+
+      <div class="fees" id="fees"></div>
+      <div class="ltl-out" id="ltl-out" hidden></div>
+
+      <div class="ship-actions">
+        <button type="button" class="btn btn-primary" id="print-btn">Print the quote</button>
+        <button type="button" class="btn btn-ghost" id="csv-btn">Download CSV</button>
+        <button type="button" class="btn btn-ghost" id="copy-btn">Copy the summary</button>
+        <a class="btn btn-ghost" id="to-ltl" href="https://ltl.starlightweblab.com/" rel="noopener">LTL class tool →</a>
+      </div>
+      <p class="disclaimer" id="disclaimer"></p>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What is charged once, and what is charged per line</h2>
+      <p>The point of a shipment quote is the difference between these two lists.</p>
+    </div>
+    <div class="principles">
+      <div class="principle">
+        <h3>Per line</h3>
+        <p>MFN duty, the Section 301 China list rate, Section 232, and the Section 301 forced-labor rate by country of origin. They are percentages of that line's value, so a mixed container pays a different blend from a single-product order.</p>
+      </div>
+      <div class="principle">
+        <h3>Once per entry</h3>
+        <p>The Merchandise Processing Fee: 0.3464% of the total entered value, with the FY2027 floor of $34.58 and cap of $670.86. On a 4% margin line and a 25% margin line, this fee is only paid once — which is exactly what per-product calculators get wrong.</p>
+      </div>
+      <div class="principle">
+        <h3>Once per cargo</h3>
+        <p>The Harbor Maintenance Fee, 0.125% of the value of ocean cargo. Air and courier shipments do not pay it, and a container does not pay it twice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="ship-print" aria-hidden="true"></div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-brand"><strong>Starlight Web Lab</strong> — free calculators for freight class, US import landed cost and AI-search structured data, plus PDF Local and Image Local.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="https://starlightweblab.com/">Starlight Web Lab</a>
+      <a href="/">Calculator</a>
+      <a href="/shipment/">Whole shipment</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+    <p class="footer-note">Estimate only. Classification, valuation and admissibility are decided by CBP on entry.</p>
+  </div>
+</footer>
+
+<script src="/core.js?v=9" defer></script>
+<script src="/hts.js?v=1" defer></script>
+<script src="/shipment/shipment.js?v=1" defer></script>
+</body>
+</html>
