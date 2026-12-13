@@ -43,7 +43,11 @@
       TD.ORIGINS.forEach(function (o) {
         var opt = document.createElement('option');
         opt.value = o.code;
-        opt.textContent = o.fl ? o.name + ' — forced-labor ' + o.fl + '%' : o.name;
+        if (o.code === 'XX') {
+          opt.textContent = 'Other — 0% forced-labor duty (check the notice)';
+        } else {
+          opt.textContent = o.fl ? o.name + ' — forced-labor ' + o.fl + '%' : o.name;
+        }
         origin.appendChild(opt);
       });
       origin.value = 'CN';

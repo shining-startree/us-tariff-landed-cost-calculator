@@ -106,6 +106,14 @@ const n = TD.compute({ unitCost: 3, qty: 100, origin: 'CN', mfn: 5, s301: 'l4a' 
 eq('12 de minimis note', n.notes.some(s => /de minimis/.test(s)), true);
 eq('12 informal note', n.notes.some(s => /Informal entry/.test(s)), true);
 
+/* 13. An origin outside the 26-country list is never silently 0% */
+const other = TD.compute({ unitCost: 20, qty: 100, origin: 'XX', mfn: 5 });
+eq('13 other origin zero duty', other.rates.fl, 0);
+eq('13 other origin warns', other.notes.some(s => /Warning/.test(s) && /0%/.test(s)), true);
+eq('13 other origin names the notice', other.notes.some(s => /91 FR 47318/.test(s)), true);
+const listed = TD.compute({ unitCost: 20, qty: 100, origin: 'VN', mfn: 5 });
+eq('13 listed origin does not warn', listed.notes.some(s => /Warning/.test(s)), false);
+
 console.log(`${pass} passed, ${fail} failed`);
 if (typeof process !== 'undefined' && process.exit) process.exit(fail ? 1 : 0);
 window.__TD_TEST = { pass, fail };

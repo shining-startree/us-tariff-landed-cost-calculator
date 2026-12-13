@@ -285,6 +285,7 @@
     if (mode.hmf) notes.push('HMF of 0.125% applies because the cargo arrives by sea. Air and courier shipments do not pay it.');
     if (china && s301Applied > 0) notes.push('Section 301 China list duty stacks on the MFN rate and on the 12.5% forced-labor duty.');
     if (flExempt232) notes.push('Section 232 goods pay the 232 duty instead of the Section 301 forced-labor duty — the two do not stack.');
+    if (origin.code === 'XX') notes.push('Warning: this origin is not one of the 26 countries built into this estimate, so no Section 301 forced-labor duty is added (0%). The notice covers 60 U.S. trading partners — if this shipment is covered, add its rate from 91 FR 47318 before quoting a landed cost.');
     if (origin.cap && flRate > 0) notes.push(origin.name + ' — the forced-labor rate is a total that includes the MFN rate, so the added duty is ' + flApplied.toFixed(1) + '% here.');
     if (!china && (i.s301 && i.s301 !== 'none')) notes.push('Section 301 China list duty does not apply: the country of origin is ' + origin.name + '.');
     if (s232Pct > 0) notes.push('Section 232 is charged on the full customs value of the article, not on its metal content, for entries from 2026-04-06.');
